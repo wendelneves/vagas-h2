@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vagas H-2A e H-2B nos EUA, grátis e direto da fonte oficial</title>
+<meta name="description" content="Busque gratuitamente as vagas de trabalho temporário H-2A (agrícola) e H-2B nos Estados Unidos, atualizadas todo dia a partir do Departamento do Trabalho americano. Sem cadastro, sem taxa, sem agência.">
+<link rel="canonical" href="https://h2.wendelneves.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://h2.wendelneves.com.br/">
+<meta property="og:title" content="Vagas H-2A e H-2B nos EUA, grátis e direto da fonte oficial">
+<meta property="og:description" content="Todas as vagas de trabalho temporário nos EUA publicadas pelo governo americano, atualizadas diariamente. Salário real, exigências e contato direto com o empregador.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, honesto, de quem já viu golpe — fala com trabalhador, não com investidor
+   IDEA: o quadro de avisos do escritório da fazenda — ordens de serviço oficiais pregadas, com carimbo
+   PICTURE: a própria busca de vagas, logo no topo, com cada vaga como uma ficha carimbada
+   COLOUR and TYPE: papel branco, tinta quase preta, verde de lavoura como apoio, vermelho trator só no carimbo/ação; Barlow Condensed (letreiro de galpão) + Source Sans 3
+   LAYOUT: faixa de números da realidade, filtros em linha, fichas em coluna, guia honesto e fonte no fim */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14160f);--card:light-dark(#fff,#1c1f16);--ink:light-dark(#1d1b16,#eeece3);--mute:light-dark(#5f5c52,#a9a697);--line:light-dark(#dedbd0,#33362b);--field:light-dark(#2f5d3a,#7fb88b);--fieldbg:light-dark(#e7efe6,#1f2a20);--red:light-dark(#b8321f,#ef7b63);--warn:light-dark(#8a5a00,#f0c062);--warnbg:light-dark(#fff4dc,#2d2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.big{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:12px}
+a{color:var(--field)}
+header.band{border-bottom:3px solid var(--ink);padding-bottom:18px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--card);margin-top:18px}
+.stats div{padding:14px 16px;border-inline-start:1px solid var(--line)}.stats div:first-child{border:0}
+.big{font-size:clamp(28px,4vw,40px);display:block;font-variant-numeric:tabular-nums}
+.stats small{color:var(--mute);font-size:14px;display:block}
+.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-top:20px}
+label{font-size:13px;color:var(--mute);display:block;font-weight:600}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+textarea{min-height:240px;line-height:1.45;font-size:15px}
+:focus-visible{outline:3px solid var(--field);outline-offset:2px}
+.checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px}.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;color:var(--ink);font-weight:400}.chk input{width:20px;min-height:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin:16px 0 10px;color:var(--mute);font-size:15px}
+.list{display:grid;gap:12px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+.job.done{opacity:.6}
+.job h3{font-size:24px}.emp{color:var(--mute);font-size:15px}
+.pay{text-align:end;white-space:nowrap}.pay .big{font-size:30px}.pay small{display:block;color:var(--mute);font-size:13px}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--fieldbg);color:var(--field);font-weight:600;white-space:nowrap}
+.tag.w{background:var(--warnbg);color:var(--warn)}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;font-size:14px;padding:0 6px;transform:rotate(-2deg);white-space:nowrap}
+.stamp.ok{border-color:var(--field);color:var(--field)}
+.alert{grid-column:1/-1;background:var(--warnbg);color:var(--warn);font-size:14px;padding:6px 10px;border-radius:6px}
+details{grid-column:1/-1;font-size:15px}summary{cursor:pointer;min-height:32px;color:var(--field);font-weight:600}
+.duties{font-size:14px;color:var(--mute)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-weight:600}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.more{display:flex;justify-content:center;margin:18px 0}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:8px}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.guide h3{font-size:22px;margin-bottom:6px}.guide p{margin:0 0 8px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+dialog{border:0;border-radius:10px;padding:0;width:min(760px,96vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.dlg{padding:20px;display:grid;gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.addr{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}.guide{grid-template-columns:1fr}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border:0}.stats div{border-top:1px solid var(--line)}.job{grid-template-columns:1fr}.pay{text-align:start}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Vagas H-2A e H-2B, direto da fonte oficial</h1>
+      <p class="note">Site independente e gratuito. Não é do governo americano, não é agência e não cobra nada. Os dados vêm do feed público do Departamento do Trabalho dos EUA (<span id="feed">carregando…</span>).</p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-live="polite">
+    <div><span class="big" id="s1">…</span><small>ordens de trabalho H-2A abertas</small></div>
+    <div><span class="big" id="s2">…</span><small>trabalhadores pedidos (H-2A)</small></div>
+    <div><span class="big" id="s3">…</span><small>salário mediano por hora (H-2A)</small></div>
+    <div><span class="big" id="s4">…</span><small>das vagas H-2A aceitam zero experiência</small></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <form class="filters" id="f" onsubmit="return false">
+    <div class="q"><label for="q">Buscar (cargo, fazenda, cidade, tarefa)</label><input id="q" type="search" placeholder="ex.: truck, tractor, dairy, greenhouse"></div>
+    <div><label for="visa">Visto</label><select id="visa"><option value="">Todos</option><option>H-2A</option><option>H-2B</option></select></div>
+    <div><label for="st">Estado</label><select id="st"><option value="">Todos</option></select></div>
+    <div><label for="exp">Minha experiência</label><select id="exp"><option value="99">Qualquer</option><option value="0">Nenhuma</option><option value="1">1 mês</option><option value="3">até 3 meses</option><option value="6">até 6 meses</option><option value="12">1 ano ou mais</option></select></div>
+    <div><label for="wmin">Salário mín. (US$/h)</label><input id="wmin" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"></div>
+    <div><label for="ord">Ordenar</label><select id="ord"><option value="start">Início mais próximo</option><option value="wage">Maior salário</option><option value="workers">Mais vagas</option></select></div>
+    <div class="checks"><label class="chk"><input type="checkbox" id="fut" checked> Só vagas que ainda não começaram</label><label class="chk"><input type="checkbox" id="acc"> Só com pedido aceito pelo DOL</label><label class="chk"><input type="checkbox" id="hide"> Esconder as que já marquei</label></div>
+  </form>
+  <div class="bar"><span id="count">Carregando vagas…</span><span id="cap"></span></div>
+  <div class="list" id="list"></div>
+  <div class="more"><button class="btn" id="moreBtn" hidden>Mostrar mais</button></div>
+</div></main>
+
+<section class="band" style="background:var(--fieldbg)"><div class="wrap">
+  <h2>Antes de mandar o primeiro e-mail</h2>
+  <div class="guide">
+    <div><h3>Ninguém pode te cobrar pela vaga</h3><p>Pela lei do H-2A, o empregador e qualquer agente dele são proibidos de cobrar do trabalhador taxa de recrutamento, de advogado ou de pedido de certificação. Se alguém "da fazenda" pedir dinheiro, é golpe.</p><p>Curso e ferramenta pagos são opcionais: tudo que este site faz é de graça e com dado público.</p></div>
+    <div><h3>O que o empregador paga</h3><p>Moradia gratuita, transporte até o trabalho e a passagem de ida, reembolsada depois de metade do contrato, além da volta ao fim do contrato. Refeição ou cozinha equipada. Seguro de acidente de trabalho.</p><p>Plano de saúde completo não é obrigatório. Algumas ordens publicam um salário H-2A menor que o anunciado: este site mostra quando isso acontece.</p></div>
+    <div><h3>Seja honesto e paciente</h3><p>A maioria das vagas pede 2 ou 3 meses de experiência. Não invente no currículo: a fazenda vai descobrir no primeiro dia. Personalize cada e-mail; mensagem igual em massa vai para o spam e queima o seu endereço.</p><p>Confira o status do caso em <a href="https://flag.dol.gov/">flag.dol.gov</a> com o número que aparece em cada vaga.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Fonte: <a href="https://seasonaljobs.dol.gov/feeds">SeasonalJobs.dol.gov, Data Feeds</a> (Departamento do Trabalho dos EUA), atualizado diariamente. Os dados de contato são publicados pelo próprio DOL para divulgação das vagas. Sua lista de vagas marcadas e seus dados de perfil ficam só neste navegador; nada é enviado a servidor.</p>
+  <p>Protótipo. Verifique sempre a ordem original antes de aceitar qualquer proposta.</p>
+</div></footer>
+
+<dialog id="dlg"><form class="dlg" method="dialog" id="df">
+  <h2 id="dTitle">Candidatura</h2>
+  <p class="note" style="margin:0">Seus dados ficam só neste navegador. O texto é um ponto de partida: revise, ajuste e envie do seu próprio e-mail.</p>
+  <div class="two">
+    <div><label for="pName">Seu nome completo</label><input id="pName" autocomplete="name"></div>
+    <div><label for="pPhone">Telefone com DDI</label><input id="pPhone" autocomplete="tel" placeholder="+55 11 9..."></div>
+    <div><label for="pSkill">Sua experiência real (em inglês)</label><input id="pSkill" placeholder="ex.: 4 years operating John Deere tractors and planters"></div>
+    <div><label for="pEng">Seu inglês</label><select id="pEng"><option>Basic</option><option>Intermediate</option><option>Advanced</option><option>Fluent</option></select></div>
+    <div><label for="pExp">Meses de experiência na função</label><input id="pExp" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="pFrom">Disponível a partir de</label><input id="pFrom" type="date"></div>
+  </div>
+  <div class="alert" id="dWarn" hidden></div>
+  <div><label for="dSubj">Assunto</label><input id="dSubj"></div>
+  <div><label for="dBody">Mensagem</label><textarea id="dBody"></textarea></div>
+  <p class="addr" id="dAddr"></p>
+  <div class="acts">
+    <a class="btn p" id="dMail" href="#">Abrir no meu e-mail</a>
+    <button type="button" class="btn" id="dCopy">Copiar mensagem</button>
+    <a class="btn" id="dWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="btn" id="dDone">Marquei como enviada</button>
+    <button class="btn" value="close">Fechar</button>
+  </div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const CAP=15, PAGE=30;
+const nf=new Intl.NumberFormat('pt-BR'), money=v=>'US$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dfmt=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const perPt={Hour:'/h',Month:'/mês',Week:'/semana','Bi-Weekly':'/quinzena'};
+let JOBS=[],view=[],shown=0,cur=null;
+let applied=store.get('applied',{}), profile=store.get('profile',{});
+const today=new Date().toISOString().slice(0,10);
+const sentToday=()=>Object.values(applied).filter(d=>d===today).length;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+function stats(meta){
+  const a=JOBS.filter(j=>j.visa==='H-2A');
+  $('s1').textContent=nf.format(a.length);
+  $('s2').textContent=nf.format(a.reduce((s,j)=>s+j.workers,0));
+  $('s3').textContent=meta.h2aMedianWage?money(meta.h2aMedianWage):'—';
+  $('s4').textContent=a.length?Math.round(100*a.filter(j=>j.exp===0).length/a.length)+'%':'—';
+  $('feed').textContent='dados de '+dfmt(meta.feedDate);
+}
+
+function filter(){
+  const q=$('q').value.trim().toLowerCase(), v=$('visa').value, st=$('st').value, ex=+$('exp').value, w=parseFloat($('wmin').value)||0, acc=$('acc').checked, hide=$('hide').checked, fut=$('fut').checked;
+  view=JOBS.filter(j=>(!v||j.visa===v)&&(!st||j.state===st)&&j.exp<=ex&&(!w||(j.per==='Hour'&&!j.wageSuspect&&(j.wageH2a||j.wage)>=w))&&(!acc||j.accepted)&&(!fut||(j.start||'9')>=today)&&(!hide||!applied[j.id])&&(!q||j._t.includes(q)));
+  const o=$('ord').value;
+  if(o==='wage')view.sort((a,b)=>((b.per==='Hour'&&!b.wageSuspect?(b.wageH2a||b.wage):0)-(a.per==='Hour'&&!a.wageSuspect?(a.wageH2a||a.wage):0)));
+  else if(o==='workers')view.sort((a,b)=>b.workers-a.workers);
+  else view.sort((a,b)=>(a.start||'9').localeCompare(b.start||'9'));
+  shown=0;$('list').innerHTML='';more();
+  $('count').textContent=view.length?`${nf.format(view.length)} vagas encontradas · ${nf.format(view.reduce((s,j)=>s+j.workers,0))} trabalhadores pedidos`:'';
+  if(!view.length)$('list').innerHTML='<div class="empty">Nenhuma vaga com esses filtros. Tente ampliar o estado ou a experiência.</div>';
+  store.set('filters',{q:$('q').value,visa:v,st,exp:$('exp').value,wmin:$('wmin').value,ord:o,acc,hide,fut});
+}
+
+function card(j){
+  const wageShown=j.wageH2a||j.wage;
+  const pay=j.wageSuspect?'<span class="big">?</span><small>valor publicado parece erro</small>':(wageShown?`<span class="big">${esc(money(wageShown))}</span><small>${esc(perPt[j.per]||j.per||'')}${j.wageH2a&&j.wageH2a<j.wage?' · salário H-2A':''}</small>`:'<small>salário não informado</small>');
+  const alerts=[];
+  if(j.wageH2a&&j.wageH2a<j.wage)alerts.push(`Anunciado ${money(j.wage)}/h, mas a ordem informa ${money(j.wageH2a)}/h para trabalhadores H-2A.`);
+  if(j.wageSuspect)alerts.push(`O valor publicado (${money(j.wage)}/h) parece erro de digitação. Confira na ordem original.`);
+  if(!j.email&&!j.phone)alerts.push('Esta ordem não traz contato direto.');
+  const tags=[j.exp?`pede ${j.exp} ${j.exp>1?'meses':'mês'} de experiência`:'sem experiência mínima',j.housing&&'moradia',j.meals&&'refeições',j.driver&&'exige habilitação',j.drug&&'exame toxicológico',j.lift&&`levantar ${Math.round(j.lift)} lb`].filter(Boolean);
+  return `<article class="job${applied[j.id]?' done':''}" data-id="${esc(j.id)}">
+    <div><h3>${esc(j.title)}</h3><div class="emp">${esc(j.employer)} · ${esc(j.city)}, ${esc(j.state)} · ${esc(j.visa)}</div></div>
+    <div class="pay">${pay}</div>
+    <div class="meta"><span>${esc(dfmt(j.start))} → ${esc(dfmt(j.end))}</span><span>${nf.format(j.workers)} trabalhador${j.workers>1?'es':''}</span>${j.hours?`<span>${esc(j.hours)} h/semana</span>`:''}${j.accepted?`<span class="stamp ok">ACEITO PELO DOL ${esc(dfmt(j.accepted))}</span>`:'<span class="stamp">AGUARDANDO ACEITAÇÃO</span>'}${applied[j.id]?'<span class="tag">marcada como enviada</span>':''}</div>
+    <div class="meta">${tags.map(t=>`<span class="tag${/exige|toxic/.test(t)?' w':''}">${esc(t)}</span>`).join('')}</div>
+    ${alerts.map(a=>`<div class="alert">${esc(a)}</div>`).join('')}
+    <details><summary>Tarefas (em inglês) e número do caso</summary><p class="duties">${esc(j.duties||'Sem descrição.')}</p><p class="duties">Caso: <b>${esc(j.id)}</b>${j.flag&&j.flag!==j.id?` · no FLAG: <b>${esc(j.flag)}</b>`:''} · ocupação: ${esc(j.occ||'—')}</p></details>
+    <div class="acts"><button class="btn p" data-a="apply">Preparar candidatura</button><button class="btn" data-a="copycase">Copiar nº do caso</button></div>
+  </article>`;
+}
+
+function more(){
+  const next=view.slice(shown,shown+PAGE);
+  $('list').insertAdjacentHTML('beforeend',next.map(card).join(''));
+  shown+=next.length;$('moreBtn').hidden=shown>=view.length;
+  $('cap').textContent=`Hoje: ${sentToday()} de ${CAP} candidaturas sugeridas`;
+}
+
+function letter(j,p){
+  const first=(p.name||'').trim().split(/\s+/)[0]||'';
+  const skill=(p.skill||'').trim();
+  const avail=p.from?new Date(p.from+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'the contract start date';
+  return `Dear ${j.employer||'Hiring Manager'},
+
+My name is ${p.name||'[your name]'} and I am writing from Brazil to apply for the ${j.title} position (case ${j.id}) in ${j.city}, ${j.state}, starting ${new Date(j.start+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}.
+
+${skill?`My experience: ${skill}.`:'[Describe your real, relevant experience here.]'} I am reliable, used to long days outdoors, and I take good care of equipment.
+
+My English level is ${(p.eng||'basic').toLowerCase()}. I am available from ${avail} and I already have / will apply for my passport to start the H-2A visa process as soon as you send the documents.
+
+I have attached my resume. I would be glad to have a short interview by video call at a time that works for you.
+
+Thank you for your time,
+${p.name||''}
+${p.phone||''}`.replace(/\n{3,}/g,'\n\n');
+}
+
+function openApply(j){
+  cur=j;
+  for(const k of ['Name','Phone','Skill','Eng','Exp','From'])$('p'+k).value=profile[k.toLowerCase()]??(k==='Eng'?'Basic':'');
+  $('dTitle').textContent=j.title+' · '+j.state;
+  $('dSubj').value=`Application: ${j.title} (${j.id})`;
+  refresh(true);
+  $('dlg').showModal();
+}
+function refresh(newBody){
+  const p={};for(const k of ['Name','Phone','Skill','Eng','Exp','From'])p[k.toLowerCase()]=$('p'+k).value;
+  profile=p;store.set('profile',p);
+  if(newBody)$('dBody').value=letter(cur,p);
+  const w=[];const m=parseInt(p.exp);
+  if(!isNaN(m)&&m<cur.exp)w.push(`Esta vaga pede ${cur.exp} meses de experiência e você informou ${m}. Candidate-se só se puder comprovar.`);
+  if(sentToday()>=CAP)w.push(`Você já marcou ${CAP} candidaturas hoje. Mais que isso costuma virar spam: amanhã tem mais.`);
+  $('dWarn').hidden=!w.length;$('dWarn').textContent=w.join(' ');
+  const mail=cur.email||'';
+  $('dMail').href=mail?`mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent($('dSubj').value)}&body=${encodeURIComponent($('dBody').value)}`:'#';
+  $('dMail').style.display=mail?'':'none';
+  $('dWa').href=cur.phone?`https://wa.me/${cur.phone}?text=${encodeURIComponent($('dBody').value.slice(0,1500))}`:'#';
+  $('dWa').style.display=cur.phone?'':'none';
+  $('dAddr').textContent=[mail&&'E-mail: '+mail,cur.phone&&'Telefone: +'+cur.phone,cur.url&&'Site: '+cur.url].filter(Boolean).join(' · ')+'. Se o botão de e-mail não abrir, copie o endereço e a mensagem.';
+}
+
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{toast('Não deu para copiar. Selecione o texto e copie manualmente.')}}
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const j=JOBS.find(x=>x.id===b.closest('.job').dataset.id);
+  if(b.dataset.a==='apply')openApply(j);else copy(j.flag||j.id,'Número do caso copiado');
+});
+['pName','pPhone','pSkill','pEng','pExp','pFrom'].forEach(id=>$(id).addEventListener('input',()=>refresh(true)));
+['dSubj','dBody'].forEach(id=>$(id).addEventListener('input',()=>refresh(false)));
+$('dCopy').addEventListener('click',()=>copy(`To: ${cur.email||''}\nSubject: ${$('dSubj').value}\n\n${$('dBody').value}`,'Mensagem copiada'));
+$('dDone').addEventListener('click',()=>{applied[cur.id]=today;store.set('applied',applied);$('dlg').close();toast('Marcada como enviada');filter()});
+$('moreBtn').addEventListener('click',more);
+let deb;$('f').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(filter,150)});
+
+fetch('data/jobs.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(({meta,jobs})=>{
+  JOBS=jobs.map(j=>({...j,_t:[j.title,j.employer,j.city,j.state,j.occ,j.duties].join(' ').toLowerCase()}));
+  [...new Set(JOBS.map(j=>j.state).filter(Boolean))].sort().forEach(s=>$('st').insertAdjacentHTML('beforeend',`<option>${esc(s)}</option>`));
+  const f=store.get('filters',null);
+  if(f){$('q').value=f.q||'';$('visa').value=f.visa||'';$('st').value=f.st||'';$('exp').value=f.exp||'99';$('wmin').value=f.wmin||'';$('ord').value=f.ord||'start';$('acc').checked=!!f.acc;$('fut').checked=f.fut!==false;$('hide').checked=!!f.hide}
+  stats(meta);filter();
+}).catch(err=>{$('count').textContent='';$('list').innerHTML=`<div class="empty">Não foi possível carregar as vagas (${esc(err.message)}). Tente recarregar a página.</div>`});
+}
+</script>
+</body>
+</html>
