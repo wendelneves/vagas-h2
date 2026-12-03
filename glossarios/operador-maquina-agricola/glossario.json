@@ -1,0 +1,704 @@
+{
+  "funcao": "operador-maquina-agricola",
+  "nome": "Operador de máquina agrícola",
+  "rotulo": "material de estudo",
+  "feed": "2026-12-02",
+  "ordens_analisadas": 929,
+  "modelo": "claude-sonnet-5-5",
+  "gerado_em": "2026-12-03T00:45:50+00:00",
+  "revisado": false,
+  "termos": [
+    {
+      "en": "equipment",
+      "pt": "equipamento, máquinas",
+      "es": "equipo",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Maintain and repair equipment and tools.",
+      "exemplo_pt": "Fazer a manutenção e consertar equipamentos e ferramentas.",
+      "exemplo_es": "Dar mantenimiento y reparar el equipo y las herramientas.",
+      "nota": "Em inglês não tem plural: não se diz 'equipments'. Pronúncia aproximada: 'icuípment'."
+    },
+    {
+      "en": "farm",
+      "pt": "fazenda, sítio",
+      "es": "rancho, granja",
+      "categoria": "geral",
+      "exemplo_en": "The farm's housing should be kept clean.",
+      "exemplo_pt": "O alojamento da fazenda deve ficar limpo.",
+      "exemplo_es": "El alojamiento del rancho se debe mantener limpio.",
+      "nota": "Em fazendas dos EUA os colegas mexicanos costumam dizer 'rancho'. Pronúncia: 'farm' (fárm). Revisor: confirmar se 'rancho' é a melhor opção."
+    },
+    {
+      "en": "crops",
+      "pt": "lavouras, culturas, plantações",
+      "es": "cultivos, cosechas",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Crops: wheat, corn, alfalfa.",
+      "exemplo_pt": "Culturas: trigo, milho, alfafa.",
+      "exemplo_es": "Cultivos: trigo, maíz, alfalfa.",
+      "nota": "Singular: 'crop'. 'Cosecha' também quer dizer a colheita em si; 'cultivos' é o que está plantado."
+    },
+    {
+      "en": "operate",
+      "pt": "operar, trabalhar com (a máquina)",
+      "es": "operar, manejar",
+      "categoria": "tarefas",
+      "exemplo_en": "Operate irrigation equipment.",
+      "exemplo_pt": "Operar o equipamento de irrigação.",
+      "exemplo_es": "Operar el equipo de riego.",
+      "nota": "Para máquina, no campo se diz 'operar' ou 'manejar'. Para carro e caminhão, 'manejar' é mais comum no México."
+    },
+    {
+      "en": "machinery",
+      "pt": "maquinário",
+      "es": "maquinaria",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Keep your hands away from the machinery.",
+      "exemplo_pt": "Mantenha as mãos longe do maquinário.",
+      "exemplo_es": "Mantenga las manos lejos de la maquinaria.",
+      "nota": "Palavra sem plural, como 'equipment'."
+    },
+    {
+      "en": "tractors",
+      "pt": "tratores",
+      "es": "tractores",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "We use John Deere tractors.",
+      "exemplo_pt": "Usamos tratores John Deere.",
+      "exemplo_es": "Usamos tractores John Deere.",
+      "nota": "Singular: 'tractor' (trátor). Pronúncia bem diferente da nossa."
+    },
+    {
+      "en": "harvest",
+      "pt": "colheita; colher",
+      "es": "cosecha; cosechar",
+      "categoria": "tarefas",
+      "exemplo_en": "Remove the poly pipe before harvest.",
+      "exemplo_pt": "Tirar a mangueira de plástico antes da colheita.",
+      "exemplo_es": "Quitar la manguera de plástico antes de la cosecha.",
+      "nota": "Pronúncia: 'rárvest'. Na colheita manual, colegas mexicanos também dizem 'pizcar'. Revisor: conferir 'poly pipe' (tubo/manguera de polietileno) no exemplo."
+    },
+    {
+      "en": "implements",
+      "pt": "implementos (arado, grade, plantadeira etc.)",
+      "es": "implementos",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Clean and repair the farm implements.",
+      "exemplo_pt": "Limpar e consertar os implementos da fazenda.",
+      "exemplo_es": "Limpiar y reparar los implementos del rancho.",
+      "nota": "São as peças que o trator puxa ou leva (arado, grade, pulverizador de barra). Singular: 'implement'."
+    },
+    {
+      "en": "maintain",
+      "pt": "manter, dar manutenção",
+      "es": "mantener, darle mantenimiento",
+      "categoria": "tarefas",
+      "exemplo_en": "Maintain and repair equipment.",
+      "exemplo_pt": "Dar manutenção e consertar equipamentos.",
+      "exemplo_es": "Darle mantenimiento y reparar el equipo.",
+      "nota": "Cuidado: 'maintain' não é só 'manter'; na fazenda, quase sempre quer dizer cuidar e fazer manutenção."
+    },
+    {
+      "en": "tools",
+      "pt": "ferramentas",
+      "es": "herramientas",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Bring your tools to the shop.",
+      "exemplo_pt": "Leve suas ferramentas para a oficina.",
+      "exemplo_es": "Lleve sus herramientas al taller.",
+      "nota": "Pronúncia: 'tuls'. Singular: 'tool'."
+    },
+    {
+      "en": "plant",
+      "pt": "plantar",
+      "es": "sembrar, plantar",
+      "categoria": "tarefas",
+      "exemplo_en": "Plant trees and mow the orchard.",
+      "exemplo_pt": "Plantar árvores e roçar o pomar.",
+      "exemplo_es": "Plantar árboles y cortar el pasto del huerto.",
+      "nota": "Também pode ser substantivo ('planta', ou 'fábrica'). Aqui é verbo. Para semente se usa 'sembrar'; para muda, 'plantar'. Revisor: conferir 'mow' = cortar o pasto/roçar."
+    },
+    {
+      "en": "trucks",
+      "pt": "caminhões",
+      "es": "camiones, trocas",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "We use semi trucks and wheel loaders.",
+      "exemplo_pt": "Usamos caminhões carreta e pás-carregadeiras.",
+      "exemplo_es": "Usamos tráileres y cargadoras de ruedas.",
+      "nota": "Nos EUA, mexicanos dizem 'troca' para caminhonete (pickup). 'Semi truck' = cavalo mecânico com carreta; em espanhol, 'tráiler'. Revisor: conferir."
+    },
+    {
+      "en": "grain",
+      "pt": "grãos",
+      "es": "grano",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Haul grain from the field to the grain bins.",
+      "exemplo_pt": "Levar grãos da lavoura até os silos.",
+      "exemplo_es": "Acarrear grano del campo a los silos.",
+      "nota": "Pronúncia: 'grêin'. 'Grain bin' = silo ou tulha metálica. Revisor: conferir 'silo' como o termo de campo."
+    },
+    {
+      "en": "irrigation",
+      "pt": "irrigação",
+      "es": "riego",
+      "categoria": "tarefas",
+      "exemplo_en": "Set up the irrigation pipes.",
+      "exemplo_pt": "Montar os canos de irrigação.",
+      "exemplo_es": "Instalar los tubos de riego.",
+      "nota": "Em espanhol de campo se diz 'riego', não 'irrigación'."
+    },
+    {
+      "en": "maintenance",
+      "pt": "manutenção",
+      "es": "mantenimiento",
+      "categoria": "segurança e manutenção",
+      "exemplo_en": "General shop maintenance.",
+      "exemplo_pt": "Manutenção geral da oficina.",
+      "exemplo_es": "Mantenimiento general del taller.",
+      "nota": "Falso cognato: não é 'manutenção' de pensão. Pronúncia: 'mêintenans'."
+    },
+    {
+      "en": "agricultural",
+      "pt": "agrícola",
+      "es": "agrícola",
+      "categoria": "geral",
+      "exemplo_en": "Load agricultural products on the truck.",
+      "exemplo_pt": "Carregar produtos agrícolas no caminhão.",
+      "exemplo_es": "Cargar productos agrícolas en el camión.",
+      "nota": "Palavra de formulário, difícil de pronunciar. Basta reconhecer na vaga."
+    },
+    {
+      "en": "spray",
+      "pt": "pulverizar; calda, produto pulverizado",
+      "es": "fumigar, rociar",
+      "categoria": "tarefas",
+      "exemplo_en": "Spray the field in the morning.",
+      "exemplo_pt": "Pulverizar a lavoura de manhã.",
+      "exemplo_es": "Fumigar el campo en la mañana.",
+      "nota": "Pronúncia: 'sprêi'. 'Spray rig' = máquina de pulverizar. Revisor: conferir 'fumigar' versus 'rociar'/'aplicar'."
+    },
+    {
+      "en": "harvesting",
+      "pt": "colhendo, colheita (a atividade)",
+      "es": "cosechando, cosecha",
+      "categoria": "tarefas",
+      "exemplo_en": "Monitor the work during harvesting.",
+      "exemplo_pt": "Acompanhar o trabalho durante a colheita.",
+      "exemplo_es": "Vigilar el trabajo durante la cosecha.",
+      "nota": "Forma com -ing de 'harvest'."
+    },
+    {
+      "en": "hand tools",
+      "pt": "ferramentas manuais",
+      "es": "herramientas de mano",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Use hand tools in the fields.",
+      "exemplo_pt": "Usar ferramentas manuais na lavoura.",
+      "exemplo_es": "Usar herramientas de mano en el campo.",
+      "nota": "Enxada, tesoura de poda, facão etc. Não inclui máquinas."
+    },
+    {
+      "en": "soil",
+      "pt": "solo, terra",
+      "es": "suelo, tierra",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Check the soil before planting.",
+      "exemplo_pt": "Ver o solo antes de plantar.",
+      "exemplo_es": "Revisar la tierra antes de sembrar.",
+      "nota": "Pronúncia: 'sóiu'. Não confundir com 'sol'."
+    },
+    {
+      "en": "cultivate",
+      "pt": "cultivar; passar o cultivador (capinar com máquina)",
+      "es": "cultivar, pasar la cultivadora",
+      "categoria": "tarefas",
+      "exemplo_en": "Cultivate the blueberry fields with the tractor.",
+      "exemplo_pt": "Passar o cultivador no mirtilo com o trator.",
+      "exemplo_es": "Pasar la cultivadora en el campo de arándanos con el tractor.",
+      "nota": "Na máquina, 'cultivate' é revolver a terra entre as fileiras para tirar mato; não é só 'cultivar'. Revisor: conferir a tradução em espanhol de campo."
+    },
+    {
+      "en": "drive",
+      "pt": "dirigir, conduzir",
+      "es": "manejar",
+      "categoria": "tarefas",
+      "exemplo_en": "Drive the tractor to the field.",
+      "exemplo_pt": "Dirigir o trator até a lavoura.",
+      "exemplo_es": "Manejar el tractor al campo.",
+      "nota": "Pronúncia: 'dráiv'. No México se diz 'manejar', não 'conducir'."
+    },
+    {
+      "en": "repair",
+      "pt": "consertar, reparar",
+      "es": "reparar, arreglar",
+      "categoria": "segurança e manutenção",
+      "exemplo_en": "Repair the fence.",
+      "exemplo_pt": "Consertar a cerca.",
+      "exemplo_es": "Arreglar la cerca.",
+      "nota": "No campo, 'arreglar' é muito usado. Pronúncia: 'ripér'."
+    },
+    {
+      "en": "crop",
+      "pt": "lavoura, cultura (singular)",
+      "es": "cultivo, cosecha",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Tell the manager how the crop is doing.",
+      "exemplo_pt": "Avisar o gerente como a lavoura está indo.",
+      "exemplo_es": "Avisar al gerente cómo va el cultivo.",
+      "nota": "Singular de 'crops'."
+    },
+    {
+      "en": "corn",
+      "pt": "milho",
+      "es": "maíz",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "We plant corn and beans.",
+      "exemplo_pt": "Plantamos milho e feijão.",
+      "exemplo_es": "Sembramos maíz y frijol.",
+      "nota": "Falso cognato: 'corn' nos EUA é milho, não 'corno'. Pronúncia: 'córn'."
+    },
+    {
+      "en": "operation",
+      "pt": "operação, o negócio da fazenda",
+      "es": "operación, el negocio",
+      "categoria": "geral",
+      "exemplo_en": "We are a large farm operation.",
+      "exemplo_pt": "Somos uma fazenda grande.",
+      "exemplo_es": "Somos un rancho grande.",
+      "nota": "Aqui quer dizer 'a empresa/fazenda', não 'cirurgia'. Também pode ser 'funcionamento da máquina'. Revisor: avaliar se vale manter."
+    },
+    {
+      "en": "planting",
+      "pt": "plantio, plantando",
+      "es": "siembra, sembrando",
+      "categoria": "tarefas",
+      "exemplo_en": "Ride on the planting machine.",
+      "exemplo_pt": "Ir na máquina de plantio.",
+      "exemplo_es": "Ir en la sembradora.",
+      "nota": "'Planting machine' = plantadeira; em espanhol, 'sembradora'."
+    },
+    {
+      "en": "fields",
+      "pt": "lavouras, campos, talhões",
+      "es": "campos, parcelas",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Mow and clean the fields.",
+      "exemplo_pt": "Roçar e limpar as lavouras.",
+      "exemplo_es": "Cortar el zacate y limpiar los campos.",
+      "nota": "Singular: 'field'. 'Campo' em espanhol serve bem. Revisor: conferir 'zacate' (mexicano para pasto)."
+    },
+    {
+      "en": "load",
+      "pt": "carregar",
+      "es": "cargar",
+      "categoria": "tarefas",
+      "exemplo_en": "Load the boxes on the truck.",
+      "exemplo_pt": "Carregar as caixas no caminhão.",
+      "exemplo_es": "Cargar las cajas en la troca.",
+      "nota": "Pronúncia: 'lôud'. Também é substantivo (a carga)."
+    },
+    {
+      "en": "products",
+      "pt": "produtos",
+      "es": "productos",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Load the products for shipment.",
+      "exemplo_pt": "Carregar os produtos para o envio.",
+      "exemplo_es": "Cargar los productos para el envío.",
+      "nota": "Em 'agricultural products' são frutas, grãos, verduras. Não confundir com produtos químicos ('chemicals'). Revisor: avaliar se é genérico demais."
+    },
+    {
+      "en": "sprayers",
+      "pt": "pulverizadores",
+      "es": "aspersoras, fumigadoras",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Apply fertilizer with hand sprayers.",
+      "exemplo_pt": "Aplicar adubo com pulverizadores manuais.",
+      "exemplo_es": "Aplicar fertilizante con aspersoras de mano.",
+      "nota": "Podem ser costais (hand sprayers) ou grandes, puxados por trator. Revisor: conferir o termo mexicano de campo ('aspersora', 'bomba', 'mochila')."
+    },
+    {
+      "en": "fertilize",
+      "pt": "adubar",
+      "es": "fertilizar, abonar",
+      "categoria": "tarefas",
+      "exemplo_en": "Fertilize the plants.",
+      "exemplo_pt": "Adubar as plantas.",
+      "exemplo_es": "Fertilizar las plantas.",
+      "nota": "'Fertilizer' é o adubo."
+    },
+    {
+      "en": "vehicles",
+      "pt": "veículos",
+      "es": "vehículos",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Wash the farm equipment and vehicles.",
+      "exemplo_pt": "Lavar os equipamentos e veículos da fazenda.",
+      "exemplo_es": "Lavar el equipo y los vehículos del rancho.",
+      "nota": "Singular: 'vehicle' (vírrikou)."
+    },
+    {
+      "en": "clean",
+      "pt": "limpar; limpo",
+      "es": "limpiar; limpio",
+      "categoria": "segurança e manutenção",
+      "exemplo_en": "Clean the machine after work.",
+      "exemplo_pt": "Limpar a máquina depois do trabalho.",
+      "exemplo_es": "Limpiar la máquina después del trabajo.",
+      "nota": "Pronúncia: 'clin'."
+    },
+    {
+      "en": "combines",
+      "pt": "colheitadeiras",
+      "es": "combinadas, cosechadoras",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Drive tractors and combines to harvest the crops.",
+      "exemplo_pt": "Dirigir tratores e colheitadeiras para colher as lavouras.",
+      "exemplo_es": "Manejar tractores y combinadas para cosechar.",
+      "nota": "Singular: 'combine' (cômbain). Em espanhol de fazenda dos EUA se ouve 'combinada' ou 'combine'. Revisor: conferir."
+    },
+    {
+      "en": "haul",
+      "pt": "transportar, levar (de caminhão ou reboque)",
+      "es": "acarrear, transportar",
+      "categoria": "tarefas",
+      "exemplo_en": "Haul crops from the field to storage.",
+      "exemplo_pt": "Levar a colheita da lavoura até o armazém.",
+      "exemplo_es": "Acarrear la cosecha del campo al almacén.",
+      "nota": "Pronúncia: 'hól'. Revisor: conferir se 'acarrear' é natural no México; 'llevar' é alternativa."
+    },
+    {
+      "en": "storage",
+      "pt": "armazenamento, armazém",
+      "es": "almacenamiento, bodega",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Store the crops in the storage building.",
+      "exemplo_pt": "Guardar a colheita no armazém.",
+      "exemplo_es": "Guardar la cosecha en la bodega.",
+      "nota": "'Bodega' no México é depósito; não é adega de vinho."
+    },
+    {
+      "en": "field",
+      "pt": "lavoura, campo, talhão",
+      "es": "campo, parcela",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Check the field conditions.",
+      "exemplo_pt": "Ver as condições da lavoura.",
+      "exemplo_es": "Revisar las condiciones del campo.",
+      "nota": "Singular de 'fields'. Pronúncia: 'fiuld'."
+    },
+    {
+      "en": "attach",
+      "pt": "engatar, acoplar",
+      "es": "enganchar, acoplar",
+      "categoria": "tarefas",
+      "exemplo_en": "Attach the implement to the tractor.",
+      "exemplo_pt": "Engatar o implemento no trator.",
+      "exemplo_es": "Enganchar el implemento al tractor.",
+      "nota": "Oposto: 'detach' (desengatar). Revisor: conferir a escolha entre 'enganchar' e 'acoplar'."
+    },
+    {
+      "en": "farm equipment",
+      "pt": "equipamento agrícola, máquinas da fazenda",
+      "es": "equipo agrícola, equipo del rancho",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Keep up the farm equipment.",
+      "exemplo_pt": "Cuidar da manutenção do equipamento agrícola.",
+      "exemplo_es": "Darle mantenimiento al equipo agrícola.",
+      "nota": "Sem plural."
+    },
+    {
+      "en": "seed",
+      "pt": "semente; semear",
+      "es": "semilla; sembrar",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Lift bags of seed.",
+      "exemplo_pt": "Levantar sacos de semente.",
+      "exemplo_es": "Levantar sacos de semilla.",
+      "nota": "Pronúncia: 'sid'. Pode ser verbo ('to seed' = semear)."
+    },
+    {
+      "en": "irrigation equipment",
+      "pt": "equipamento de irrigação",
+      "es": "equipo de riego",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Set up the irrigation equipment.",
+      "exemplo_pt": "Montar o equipamento de irrigação.",
+      "exemplo_es": "Instalar el equipo de riego.",
+      "nota": "Inclui canos, bombas, pivôs, aspersores."
+    },
+    {
+      "en": "operating",
+      "pt": "operando",
+      "es": "operando, manejando",
+      "categoria": "tarefas",
+      "exemplo_en": "Operating the tractor.",
+      "exemplo_pt": "Operando o trator.",
+      "exemplo_es": "Operando el tractor.",
+      "nota": "Forma com -ing de 'operate'. O exemplo real vem de oficina (torno), que não é trabalho de campo; revisor: avaliar se junta com 'operate'."
+    },
+    {
+      "en": "repairs",
+      "pt": "consertos, reparos",
+      "es": "reparaciones, arreglos",
+      "categoria": "segurança e manutenção",
+      "exemplo_en": "Do daily repairs on the equipment.",
+      "exemplo_pt": "Fazer os consertos diários no equipamento.",
+      "exemplo_es": "Hacer las reparaciones diarias del equipo.",
+      "nota": "Substantivo plural de 'repair'."
+    },
+    {
+      "en": "farm machinery",
+      "pt": "maquinário agrícola",
+      "es": "maquinaria agrícola",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Adjust and service farm machinery.",
+      "exemplo_pt": "Regular e fazer a revisão do maquinário agrícola.",
+      "exemplo_es": "Ajustar y darle servicio a la maquinaria agrícola.",
+      "nota": "'Service' aqui é revisão (óleo, graxa, filtros), não 'serviço'."
+    },
+    {
+      "en": "unload",
+      "pt": "descarregar",
+      "es": "descargar",
+      "categoria": "tarefas",
+      "exemplo_en": "Unload the crops at the bin.",
+      "exemplo_pt": "Descarregar a colheita no silo.",
+      "exemplo_es": "Descargar la cosecha en el silo.",
+      "nota": "Oposto de 'load'."
+    },
+    {
+      "en": "farm implements",
+      "pt": "implementos agrícolas",
+      "es": "implementos agrícolas",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Clean and repair the farm implements.",
+      "exemplo_pt": "Limpar e consertar os implementos agrícolas.",
+      "exemplo_es": "Limpiar y reparar los implementos agrícolas.",
+      "nota": ""
+    },
+    {
+      "en": "combine",
+      "pt": "colheitadeira",
+      "es": "combinada, cosechadora",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Drive the combine.",
+      "exemplo_pt": "Dirigir a colheitadeira.",
+      "exemplo_es": "Manejar la combinada.",
+      "nota": "Pronúncia: 'cômbain' (substantivo). Como verbo 'combine' é 'combinar' (cambáin), por isso cuidado. 'Self-propelled combine' = colheitadeira automotriz."
+    },
+    {
+      "en": "driving",
+      "pt": "dirigindo, direção",
+      "es": "manejando, manejo",
+      "categoria": "tarefas",
+      "exemplo_en": "No commercial truck driving is required.",
+      "exemplo_pt": "Não precisa dirigir caminhão comercial.",
+      "exemplo_es": "No se requiere manejar camión comercial.",
+      "nota": "'Commercial truck driving' = dirigir caminhão que exige carteira comercial (CDL). Não afirmar aqui que a vaga exige ou não: depende de cada oferta."
+    },
+    {
+      "en": "supplies",
+      "pt": "suprimentos, materiais, peças",
+      "es": "materiales, provisiones, refacciones",
+      "categoria": "geral",
+      "exemplo_en": "Pick up parts and supplies in the pickup.",
+      "exemplo_pt": "Buscar peças e materiais na caminhonete.",
+      "exemplo_es": "Recoger refacciones y materiales en la troca.",
+      "nota": "No México, 'refacciones' = peças de máquina. Revisor: conferir."
+    },
+    {
+      "en": "augers",
+      "pt": "roscas sem-fim, transportadores helicoidais",
+      "es": "tornillos sinfín, augers",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Operate augers to move grain.",
+      "exemplo_pt": "Operar roscas sem-fim para mover os grãos.",
+      "exemplo_es": "Operar los tornillos sinfín para mover el grano.",
+      "nota": "Singular: 'auger' (pronúncia 'óguer'). Perigoso: tem peças giratórias. Revisor: conferir se no campo falam 'auger' mesmo em espanhol."
+    },
+    {
+      "en": "till",
+      "pt": "arar, preparar o solo; (no-till: plantio direto)",
+      "es": "labrar, barbechar; (no-till: siembra directa)",
+      "categoria": "tarefas",
+      "exemplo_en": "We are a no till farm.",
+      "exemplo_pt": "Nossa fazenda usa plantio direto, sem arar.",
+      "exemplo_es": "Nuestro rancho usa siembra directa, sin barbechar.",
+      "nota": "'No till' = não revolver a terra. 'Till' também é 'até' em inglês informal. Revisor: conferir 'barbechar' versus 'labrar'."
+    },
+    {
+      "en": "transport",
+      "pt": "transportar",
+      "es": "transportar",
+      "categoria": "tarefas",
+      "exemplo_en": "Transport the harvested grain.",
+      "exemplo_pt": "Transportar o grão colhido.",
+      "exemplo_es": "Transportar el grano cosechado.",
+      "nota": "Pronúncia: 'transpórt' (verbo)."
+    },
+    {
+      "en": "chemicals",
+      "pt": "produtos químicos, defensivos",
+      "es": "químicos, agroquímicos",
+      "categoria": "segurança e manutenção",
+      "exemplo_en": "Lift jugs of chemicals.",
+      "exemplo_pt": "Levantar galões de produtos químicos.",
+      "exemplo_es": "Levantar garrafones de químicos.",
+      "nota": "Mexicanos dizem 'químicos'. Exigem proteção; ler a etiqueta. Revisor: conferir 'garrafones'."
+    }
+  ],
+  "descartados": [
+    {
+      "en": "general",
+      "motivo": "Palavra genérica; no exemplo só faz parte de 'general maintenance'. Não tem tradução própria útil."
+    },
+    {
+      "en": "areas",
+      "motivo": "Genérico demais ('housing areas'); depende do contexto e não é vocabulário de máquina."
+    },
+    {
+      "en": "materials",
+      "motivo": "Genérico e ambíguo (materiais de construção, insumos, produtos). Já coberto em parte por 'supplies'."
+    },
+    {
+      "en": "production",
+      "motivo": "Ambíguo ('crop production'): serve para fazenda, indústria e escritório. Não ensina nada específico de máquina."
+    },
+    {
+      "en": "systems",
+      "motivo": "Genérico ('irrigation systems'); o termo útil já está em 'irrigation' e 'irrigation equipment'."
+    },
+    {
+      "en": "maintain farm",
+      "motivo": "Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'."
+    }
+  ],
+  "perguntas": [
+    {
+      "pergunta_en": "Tell me about yourself. What work do you do now?",
+      "pergunta_pt": "Fale um pouco de você. Com o que você trabalha hoje?",
+      "pergunta_es": "Cuénteme de usted. ¿En qué trabaja ahora?",
+      "resposta_modelo_en": "My name is [name]. I am from [city], Brazil. I work on a farm. I drive tractors and I work with [crop].",
+      "resposta_modelo_pt": "Meu nome é [nome]. Sou de [cidade], Brasil. Trabalho em fazenda. Dirijo trator e trabalho com [cultura].",
+      "dica": "O recrutador quer saber rápido quem você é e se tem prática de roça. Fale só o que é verdade. Se trabalha em outra área, diga isso e conte o que já fez com máquinas."
+    },
+    {
+      "pergunta_en": "Do you have experience with tractors? How many years?",
+      "pergunta_pt": "Você tem experiência com trator? Quantos anos?",
+      "pergunta_es": "¿Tiene experiencia con tractores? ¿Cuántos años?",
+      "resposta_modelo_en": "Yes. I have [number] years with tractors. I use [brand, for example John Deere] tractors.",
+      "resposta_modelo_pt": "Sim. Tenho [número] anos com trator. Uso trator da marca [marca, por exemplo John Deere].",
+      "dica": "Querem saber o tempo real de prática e a marca. Diga o número certo de anos. Se tem pouca experiência, diga a verdade e que quer aprender."
+    },
+    {
+      "pergunta_en": "What implements have you used with a tractor?",
+      "pergunta_pt": "Quais implementos você já usou com o trator?",
+      "pergunta_es": "¿Qué implementos ha usado con el tractor?",
+      "resposta_modelo_en": "I have used [plow, planter, sprayer, mower, disc harrow]. I can attach and remove them.",
+      "resposta_modelo_pt": "Já usei [arado, plantadeira, pulverizador, roçadeira, grade]. Sei engatar e desengatar.",
+      "dica": "Querem saber quais implementos você conhece. Cite só os que já usou. Se não sabe engatar sozinho, não diga que sabe."
+    },
+    {
+      "pergunta_en": "Have you run a combine or helped with harvest?",
+      "pergunta_pt": "Você já operou colheitadeira ou ajudou na colheita?",
+      "pergunta_es": "¿Ha operado una cosechadora o ayudado en la cosecha?",
+      "resposta_modelo_en": "Yes, I have worked in harvest with [corn, soybeans, grain]. I [ran a combine / hauled grain with a truck].",
+      "resposta_modelo_pt": "Sim, já trabalhei na colheita de [milho, soja, grãos]. Eu [operei colheitadeira / levei grão de caminhão].",
+      "dica": "O foco é a safra. Diga exatamente o que você fazia: operar a máquina, transportar grão ou ajudar no armazenamento."
+    },
+    {
+      "pergunta_en": "Do you have experience with GPS or auto-steer?",
+      "pergunta_pt": "Você tem experiência com GPS ou piloto automático?",
+      "pergunta_es": "¿Tiene experiencia con GPS o piloto automático?",
+      "resposta_modelo_en": "Yes, I have used GPS on a tractor for [planting/spraying]. / No, not much, but I learn fast.",
+      "resposta_modelo_pt": "Sim, já usei GPS no trator para [plantio/pulverização]. / Não, pouco, mas aprendo rápido.",
+      "dica": "Muitas fazendas americanas usam GPS. Se nunca usou, diga com honestidade e mostre vontade de aprender. Não minta."
+    },
+    {
+      "pergunta_en": "Can you do basic maintenance on equipment?",
+      "pergunta_pt": "Você sabe fazer manutenção básica nas máquinas?",
+      "pergunta_es": "¿Sabe hacer el mantenimiento básico del equipo?",
+      "resposta_modelo_en": "Yes. I check oil, water, tires, and filters. I grease the machine and keep it clean.",
+      "resposta_modelo_pt": "Sim. Eu confiro óleo, água, pneus e filtros. Engraxo a máquina e mantenho limpa.",
+      "dica": "Querem alguém que cuide da máquina todo dia. Cite só o que você realmente faz."
+    },
+    {
+      "pergunta_en": "Can you fix small problems? Do you know how to use hand tools?",
+      "pergunta_pt": "Você sabe consertar problemas pequenos? Sabe usar ferramentas manuais?",
+      "pergunta_es": "¿Sabe arreglar problemas pequeños? ¿Sabe usar herramientas manuales?",
+      "resposta_modelo_en": "Yes, I can fix small things with hand tools, like [change a belt, fix a hose, change a tire]. For big problems, I tell my boss.",
+      "resposta_modelo_pt": "Sim, conserto coisas pequenas com ferramentas, como [trocar correia, arrumar mangueira, trocar pneu]. Problema grande, aviso o patrão.",
+      "dica": "O fazendeiro quer saber seu limite. Dizer que avisa o chefe nos problemas grandes é uma resposta boa e segura."
+    },
+    {
+      "pergunta_en": "Do you have a driver's license? What type?",
+      "pergunta_pt": "Você tem carteira de motorista? De que categoria?",
+      "pergunta_es": "¿Tiene licencia de manejar? ¿De qué tipo?",
+      "resposta_modelo_en": "Yes, I have a Brazilian license, category [C, D, or E]. I can drive a truck. I do not have a U.S. license.",
+      "resposta_modelo_pt": "Sim, tenho CNH do Brasil, categoria [C, D ou E]. Sei dirigir caminhão. Não tenho carteira dos EUA.",
+      "dica": "Diga a categoria real da sua CNH. Não diga que tem carteira americana se não tem. Eles sabem que o brasileiro chega sem ela."
+    },
+    {
+      "pergunta_en": "Have you sprayed crops or used fertilizer? Do you follow safety rules?",
+      "pergunta_pt": "Você já pulverizou lavoura ou aplicou adubo? Segue as regras de segurança?",
+      "pergunta_es": "¿Ha fumigado cultivos o aplicado fertilizante? ¿Sigue las reglas de seguridad?",
+      "resposta_modelo_en": "Yes, I have used a sprayer on [crop]. I wear gloves, mask, and boots. I follow the label.",
+      "resposta_modelo_pt": "Sim, já usei pulverizador em [cultura]. Uso luva, máscara e bota. Sigo o rótulo do produto.",
+      "dica": "Segurança com produto químico é importante. Se nunca aplicou, diga e fale que segue as instruções."
+    },
+    {
+      "pergunta_en": "When can you start? What dates are you available?",
+      "pergunta_pt": "Quando você pode começar? Que datas você tem disponíveis?",
+      "pergunta_es": "¿Cuándo puede empezar? ¿Qué fechas tiene disponibles?",
+      "resposta_modelo_en": "I can start on [date]. I can stay until [date], or until the end of the season.",
+      "resposta_modelo_pt": "Posso começar em [data]. Posso ficar até [data], ou até o fim da safra.",
+      "dica": "Querem datas claras. Só diga datas que você pode cumprir. Não prometa o que não sabe, pois a data final depende do contrato e dos documentos."
+    },
+    {
+      "pergunta_en": "In harvest, the days are long. Can you work 10 or 12 hours, and on weekends?",
+      "pergunta_pt": "Na colheita os dias são longos. Você consegue trabalhar 10 ou 12 horas, e nos fins de semana?",
+      "pergunta_es": "En la cosecha los días son largos. ¿Puede trabajar 10 o 12 horas y los fines de semana?",
+      "resposta_modelo_en": "Yes, I am used to long days in harvest. I am ready to work hard. I need rest and water, too.",
+      "resposta_modelo_pt": "Sim, estou acostumado com dia longo na colheita. Estou pronto para trabalhar duro. Também preciso de descanso e água.",
+      "dica": "Querem saber se você aguenta a safra. Seja sincero. Pode perguntar depois sobre horários e pagamento de hora extra, sem inventar valores."
+    },
+    {
+      "pergunta_en": "Can you work with a team? Some coworkers speak Spanish.",
+      "pergunta_pt": "Você trabalha bem em equipe? Alguns colegas falam espanhol.",
+      "pergunta_es": "¿Trabaja bien en equipo? Algunos compañeros hablan español.",
+      "resposta_modelo_en": "Yes, I like teamwork. I understand some Spanish, and I am learning English. I ask when I do not understand.",
+      "resposta_modelo_pt": "Sim, gosto de trabalhar em equipe. Entendo um pouco de espanhol e estou aprendendo inglês. Pergunto quando não entendo.",
+      "dica": "Querem alguém que se comunique e respeite o grupo. Diga o seu nível real de idioma. Perguntar quando não entende é bom sinal."
+    },
+    {
+      "pergunta_en": "What do you do if a machine has a problem in the field?",
+      "pergunta_pt": "O que você faz se a máquina tiver um problema na lavoura?",
+      "pergunta_es": "¿Qué hace si la máquina tiene un problema en el campo?",
+      "resposta_modelo_en": "I stop the machine and turn it off. I check if it is safe. Then I call my supervisor.",
+      "resposta_modelo_pt": "Eu paro a máquina e desligo. Vejo se é seguro. Depois chamo meu supervisor.",
+      "dica": "Querem ver se você pensa em segurança primeiro e se avisa o chefe. Não mostre pressa de consertar sozinho."
+    },
+    {
+      "pergunta_en": "This is a temporary job. Do you understand you will go back to Brazil after the season?",
+      "pergunta_pt": "É um trabalho temporário. Você entende que volta para o Brasil depois da safra?",
+      "pergunta_es": "Es un trabajo temporal. ¿Entiende que regresará a Brasil después de la temporada?",
+      "resposta_modelo_en": "Yes, I understand. It is seasonal work. I plan to return to Brazil when the job ends.",
+      "resposta_modelo_pt": "Sim, entendo. É trabalho de temporada. Pretendo voltar ao Brasil quando o trabalho acabar.",
+      "dica": "O visto H-2A é temporário. Responda com verdade, só se for isso mesmo que você pretende. Não faça promessas sobre visto ou renovação."
+    },
+    {
+      "pergunta_en": "Do you have any questions for me?",
+      "pergunta_pt": "Você tem alguma pergunta para mim?",
+      "pergunta_es": "¿Tiene alguna pregunta para mí?",
+      "resposta_modelo_en": "Yes. What machines will I use? What is the work schedule? Where will I live?",
+      "resposta_modelo_pt": "Sim. Que máquinas vou usar? Qual é o horário de trabalho? Onde vou morar?",
+      "dica": "Fazer perguntas mostra interesse. Pergunte sobre máquinas, horário e moradia. Anote as respostas e confira tudo no contrato por escrito."
+    }
+  ],
+  "tokens": {
+    "entrada": 5021,
+    "saida": 16105
+  }
+}
