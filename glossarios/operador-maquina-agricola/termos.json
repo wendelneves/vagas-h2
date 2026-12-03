@@ -1,0 +1,572 @@
+{
+  "funcao": "operador-maquina-agricola",
+  "nome": "Operador de máquina agrícola",
+  "fonte": "https://seasonaljobs.dol.gov/feeds (790/790A, campo jobDuties)",
+  "feed": "2026-12-02",
+  "gerado_em": "2026-12-03T00:43:59+00:00",
+  "texto_completo": true,
+  "ordens_analisadas": 929,
+  "empregadores_distintos": 875,
+  "termos": [
+    {
+      "termo": "equipment",
+      "palavras": 1,
+      "ordens": 892,
+      "empregadores": 845,
+      "exemplo_real": "maintain and repair equipment and tools;"
+    },
+    {
+      "termo": "farm",
+      "palavras": 1,
+      "ordens": 858,
+      "empregadores": 815,
+      "exemplo_real": "The farm's housing should be kept clean."
+    },
+    {
+      "termo": "crops",
+      "palavras": 1,
+      "ordens": 803,
+      "empregadores": 777,
+      "exemplo_real": "Crops: Wheat, Corn, Milo, Alfalfa, Feed."
+    },
+    {
+      "termo": "operate",
+      "palavras": 1,
+      "ordens": 739,
+      "empregadores": 694,
+      "exemplo_real": "Set up and operate irrigation equipment."
+    },
+    {
+      "termo": "machinery",
+      "palavras": 1,
+      "ordens": 707,
+      "empregadores": 689,
+      "exemplo_real": "position containers at end of machinery."
+    },
+    {
+      "termo": "tractors",
+      "palavras": 1,
+      "ordens": 688,
+      "empregadores": 664,
+      "exemplo_real": "We use John Deere tractors and spray rigs."
+    },
+    {
+      "termo": "harvest",
+      "palavras": 1,
+      "ordens": 640,
+      "empregadores": 618,
+      "exemplo_real": "THE REMOVAL OF POLY PIPE BEFORE HARVEST."
+    },
+    {
+      "termo": "implements",
+      "palavras": 1,
+      "ordens": 604,
+      "empregadores": 593,
+      "exemplo_real": "Clean, maintain and repair farm implements."
+    },
+    {
+      "termo": "maintain",
+      "palavras": 1,
+      "ordens": 605,
+      "empregadores": 582,
+      "exemplo_real": "maintain and repair equipment and tools;"
+    },
+    {
+      "termo": "tools",
+      "palavras": 1,
+      "ordens": 599,
+      "empregadores": 569,
+      "exemplo_real": "maintain and repair equipment and tools;"
+    },
+    {
+      "termo": "plant",
+      "palavras": 1,
+      "ordens": 565,
+      "empregadores": 548,
+      "exemplo_real": "Plant trees, trim trees and mow orchard."
+    },
+    {
+      "termo": "trucks",
+      "palavras": 1,
+      "ordens": 568,
+      "empregadores": 540,
+      "exemplo_real": "We utilize semi trucks and wheel loaders."
+    },
+    {
+      "termo": "grain",
+      "palavras": 1,
+      "ordens": 524,
+      "empregadores": 514,
+      "exemplo_real": "hauling grain from fields to grain bins;"
+    },
+    {
+      "termo": "irrigation",
+      "palavras": 1,
+      "ordens": 512,
+      "empregadores": 487,
+      "exemplo_real": "Set up and operate irrigation equipment."
+    },
+    {
+      "termo": "maintenance",
+      "palavras": 1,
+      "ordens": 504,
+      "empregadores": 474,
+      "exemplo_real": "And general day to day shop maintenance."
+    },
+    {
+      "termo": "agricultural",
+      "palavras": 1,
+      "ordens": 497,
+      "empregadores": 474,
+      "exemplo_real": "load agricultural products for shipment;"
+    },
+    {
+      "termo": "spray",
+      "palavras": 1,
+      "ordens": 468,
+      "empregadores": 456,
+      "exemplo_real": "We use John Deere tractors and spray rigs."
+    },
+    {
+      "termo": "harvesting",
+      "palavras": 1,
+      "ordens": 466,
+      "empregadores": 456,
+      "exemplo_real": "direct and monitor work during harvesting;"
+    },
+    {
+      "termo": "hand tools",
+      "palavras": 2,
+      "ordens": 456,
+      "empregadores": 450,
+      "exemplo_real": "rouging fields and using hand tools in fields;"
+    },
+    {
+      "termo": "soil",
+      "palavras": 1,
+      "ordens": 459,
+      "empregadores": 447,
+      "exemplo_real": "Irrigate soil and maintain pipes and pumps;"
+    },
+    {
+      "termo": "cultivate",
+      "palavras": 1,
+      "ordens": 458,
+      "empregadores": 447,
+      "exemplo_real": "Mechanically cultivate blueberry fields."
+    },
+    {
+      "termo": "drive",
+      "palavras": 1,
+      "ordens": 469,
+      "empregadores": 443,
+      "exemplo_real": "Drive and operate self-propelled combine."
+    },
+    {
+      "termo": "repair",
+      "palavras": 1,
+      "ordens": 459,
+      "empregadores": 440,
+      "exemplo_real": "Construct trellises, repair fences &amp;"
+    },
+    {
+      "termo": "crop",
+      "palavras": 1,
+      "ordens": 439,
+      "empregadores": 426,
+      "exemplo_real": "informing farm managers of crop progress;"
+    },
+    {
+      "termo": "corn",
+      "palavras": 1,
+      "ordens": 434,
+      "empregadores": 422,
+      "exemplo_real": "Farming with: Beans, Corn, Cotton, Rice."
+    },
+    {
+      "termo": "operation",
+      "palavras": 1,
+      "ordens": 435,
+      "empregadores": 419,
+      "exemplo_real": "We are a 6,500 acre no till farm operation."
+    },
+    {
+      "termo": "planting",
+      "palavras": 1,
+      "ordens": 413,
+      "empregadores": 399,
+      "exemplo_real": "Walk beside or ride on planting machines;"
+    },
+    {
+      "termo": "fields",
+      "palavras": 1,
+      "ordens": 407,
+      "empregadores": 381,
+      "exemplo_real": "Prepare, maintain, mow and clean fields."
+    },
+    {
+      "termo": "load",
+      "palavras": 1,
+      "ordens": 393,
+      "empregadores": 380,
+      "exemplo_real": "load agricultural products for shipment;"
+    },
+    {
+      "termo": "products",
+      "palavras": 1,
+      "ordens": 402,
+      "empregadores": 378,
+      "exemplo_real": "load agricultural products for shipment;"
+    },
+    {
+      "termo": "sprayers",
+      "palavras": 1,
+      "ordens": 383,
+      "empregadores": 378,
+      "exemplo_real": "applying pesticide and fertilizer solutions using hand sprayers;"
+    },
+    {
+      "termo": "fertilize",
+      "palavras": 1,
+      "ordens": 386,
+      "empregadores": 377,
+      "exemplo_real": "plant, spray, weed, fertilize, water plants;"
+    },
+    {
+      "termo": "vehicles",
+      "palavras": 1,
+      "ordens": 397,
+      "empregadores": 372,
+      "exemplo_real": "Wash and clean farm equipment and vehicles."
+    },
+    {
+      "termo": "clean",
+      "palavras": 1,
+      "ordens": 384,
+      "empregadores": 369,
+      "exemplo_real": "Prepare, maintain, mow and clean fields."
+    },
+    {
+      "termo": "combines",
+      "palavras": 1,
+      "ordens": 367,
+      "empregadores": 358,
+      "exemplo_real": "Will drive tractors, combines, and cotton pickers to harvest the crops."
+    },
+    {
+      "termo": "haul",
+      "palavras": 1,
+      "ordens": 372,
+      "empregadores": 356,
+      "exemplo_real": "Drive trucks to haul tools and equipment."
+    },
+    {
+      "termo": "storage",
+      "palavras": 1,
+      "ordens": 354,
+      "empregadores": 345,
+      "exemplo_real": "Haul crops from field to storage facilities."
+    },
+    {
+      "termo": "materials",
+      "palavras": 1,
+      "ordens": 353,
+      "empregadores": 345,
+      "exemplo_real": "Load and unload crops and farm materials."
+    },
+    {
+      "termo": "production",
+      "palavras": 1,
+      "ordens": 356,
+      "empregadores": 344,
+      "exemplo_real": "Crop production will require 6-12 hour days."
+    },
+    {
+      "termo": "field",
+      "palavras": 1,
+      "ordens": 355,
+      "empregadores": 337,
+      "exemplo_real": "Assess crop maturity and field conditions."
+    },
+    {
+      "termo": "attach",
+      "palavras": 1,
+      "ordens": 338,
+      "empregadores": 336,
+      "exemplo_real": "attach equipment extensions or accessories;"
+    },
+    {
+      "termo": "general",
+      "palavras": 1,
+      "ordens": 348,
+      "empregadores": 332,
+      "exemplo_real": "And general day to day shop maintenance."
+    },
+    {
+      "termo": "farm equipment",
+      "palavras": 2,
+      "ordens": 338,
+      "empregadores": 331,
+      "exemplo_real": "Mechanics and upkeep of farm equipment b."
+    },
+    {
+      "termo": "seed",
+      "palavras": 1,
+      "ordens": 338,
+      "empregadores": 330,
+      "exemplo_real": "Sow grass seed, or plant plugs of grass."
+    },
+    {
+      "termo": "irrigation equipment",
+      "palavras": 2,
+      "ordens": 328,
+      "empregadores": 320,
+      "exemplo_real": "Set up and operate irrigation equipment."
+    },
+    {
+      "termo": "areas",
+      "palavras": 1,
+      "ordens": 330,
+      "empregadores": 319,
+      "exemplo_real": "Clean and maintain animal housing areas;"
+    },
+    {
+      "termo": "operating",
+      "palavras": 1,
+      "ordens": 332,
+      "empregadores": 315,
+      "exemplo_real": "Operating lathe machines and cnc lathes."
+    },
+    {
+      "termo": "repairs",
+      "palavras": 1,
+      "ordens": 327,
+      "empregadores": 312,
+      "exemplo_real": "daily equipment repairs and maintenance;"
+    },
+    {
+      "termo": "farm machinery",
+      "palavras": 2,
+      "ordens": 318,
+      "empregadores": 310,
+      "exemplo_real": "Adjust, repair and service farm machinery."
+    },
+    {
+      "termo": "unload",
+      "palavras": 1,
+      "ordens": 320,
+      "empregadores": 307,
+      "exemplo_real": "Load and unload crops and farm materials."
+    },
+    {
+      "termo": "farm implements",
+      "palavras": 2,
+      "ordens": 305,
+      "empregadores": 303,
+      "exemplo_real": "Clean, maintain and repair farm implements."
+    },
+    {
+      "termo": "maintain farm",
+      "palavras": 2,
+      "ordens": 309,
+      "empregadores": 300,
+      "exemplo_real": "Maintain farm buildings, fences, and other structures."
+    },
+    {
+      "termo": "systems",
+      "palavras": 1,
+      "ordens": 303,
+      "empregadores": 297,
+      "exemplo_real": "Operate and maintain irrigation systems;"
+    },
+    {
+      "termo": "combine",
+      "palavras": 1,
+      "ordens": 302,
+      "empregadores": 297,
+      "exemplo_real": "Drive and operate self-propelled combine."
+    },
+    {
+      "termo": "driving",
+      "palavras": 1,
+      "ordens": 320,
+      "empregadores": 295,
+      "exemplo_real": "No commercial truck driving is required."
+    },
+    {
+      "termo": "supplies",
+      "palavras": 1,
+      "ordens": 319,
+      "empregadores": 295,
+      "exemplo_real": "driving pickup to obtain parts & supplies;"
+    },
+    {
+      "termo": "augers",
+      "palavras": 1,
+      "ordens": 292,
+      "empregadores": 284,
+      "exemplo_real": "operating augers and grain conveying equipment;"
+    },
+    {
+      "termo": "till",
+      "palavras": 1,
+      "ordens": 286,
+      "empregadores": 284,
+      "exemplo_real": "We are a 6,500 acre no till farm operation."
+    },
+    {
+      "termo": "transport",
+      "palavras": 1,
+      "ordens": 300,
+      "empregadores": 277,
+      "exemplo_real": "Workers will also transport harvested grain."
+    },
+    {
+      "termo": "chemicals",
+      "palavras": 1,
+      "ordens": 286,
+      "empregadores": 276,
+      "exemplo_real": "lifting bags of seeds and jugs of chemicals;"
+    },
+    {
+      "termo": "fertilizer",
+      "palavras": 1,
+      "ordens": 281,
+      "empregadores": 272,
+      "exemplo_real": "Drive fertilizer truck and operate lifts."
+    },
+    {
+      "termo": "tractor",
+      "palavras": 1,
+      "ordens": 280,
+      "empregadores": 267,
+      "exemplo_real": "spray crops with tractor and spray attachment;"
+    },
+    {
+      "termo": "self-propelled",
+      "palavras": 1,
+      "ordens": 276,
+      "empregadores": 266,
+      "exemplo_real": "Drive and operate self-propelled combine."
+    },
+    {
+      "termo": "activities",
+      "palavras": 1,
+      "ordens": 268,
+      "empregadores": 262,
+      "exemplo_real": "Perform pre- and post-harvest activities."
+    },
+    {
+      "termo": "farm vehicles",
+      "palavras": 2,
+      "ordens": 268,
+      "empregadores": 260,
+      "exemplo_real": "Operate farm vehicles and agricultural equipment."
+    },
+    {
+      "termo": "load and unload",
+      "palavras": 3,
+      "ordens": 261,
+      "empregadores": 253,
+      "exemplo_real": "Load and unload crops and farm materials."
+    },
+    {
+      "termo": "wheat",
+      "palavras": 1,
+      "ordens": 257,
+      "empregadores": 251,
+      "exemplo_real": "Crops: Wheat, Corn, Milo, Alfalfa, Feed."
+    },
+    {
+      "termo": "plows",
+      "palavras": 1,
+      "ordens": 256,
+      "empregadores": 250,
+      "exemplo_real": "Attach farm implements such as plows, discs, planters, harvesters to tractors;"
+    },
+    {
+      "termo": "attach farm implements",
+      "palavras": 3,
+      "ordens": 252,
+      "empregadores": 250,
+      "exemplo_real": "attach farm implements to tractors and other equipment;"
+    },
+    {
+      "termo": "sprayer",
+      "palavras": 1,
+      "ordens": 256,
+      "empregadores": 248,
+      "exemplo_real": "mixing, loading, and filling the sprayer;"
+    },
+    {
+      "termo": "conveyors",
+      "palavras": 1,
+      "ordens": 255,
+      "empregadores": 246,
+      "exemplo_real": "Operate potato storage conveyors and potato piler equipment;"
+    },
+    {
+      "termo": "till soil",
+      "palavras": 2,
+      "ordens": 246,
+      "empregadores": 245,
+      "exemplo_real": "Till soil, rock picking, plant and cultivate grain."
+    },
+    {
+      "termo": "weather",
+      "palavras": 1,
+      "ordens": 265,
+      "empregadores": 244,
+      "exemplo_real": "Variable weather/crop conditions may apply;"
+    },
+    {
+      "termo": "soybeans",
+      "palavras": 1,
+      "ordens": 246,
+      "empregadores": 242,
+      "exemplo_real": "Crops include: rice, soybeans, and corn."
+    },
+    {
+      "termo": "malfunctions",
+      "palavras": 1,
+      "ordens": 247,
+      "empregadores": 240,
+      "exemplo_real": "monitoring equipment to detect malfunctions;"
+    },
+    {
+      "termo": "based",
+      "palavras": 1,
+      "ordens": 245,
+      "empregadores": 239,
+      "exemplo_real": "Pruning: Hand pruning based on fruit variety."
+    },
+    {
+      "termo": "ditches",
+      "palavras": 1,
+      "ordens": 244,
+      "empregadores": 239,
+      "exemplo_real": "Maintain ditches and grounds of the farm."
+    },
+    {
+      "termo": "control",
+      "palavras": 1,
+      "ordens": 245,
+      "empregadores": 237,
+      "exemplo_real": "Maintain irrigation and climate control systems."
+    },
+    {
+      "termo": "adjust",
+      "palavras": 1,
+      "ordens": 243,
+      "empregadores": 236,
+      "exemplo_real": "calibrate and adjust equipment as needed;"
+    },
+    {
+      "termo": "weed",
+      "palavras": 1,
+      "ordens": 243,
+      "empregadores": 236,
+      "exemplo_real": "plant, spray, weed, fertilize, water plants;"
+    }
+  ]
+}

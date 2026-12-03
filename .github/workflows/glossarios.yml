@@ -50,13 +50,15 @@ jobs:
           import json, os
           f = os.environ["FUNCAO"]
           g = json.load(open(f"glossarios/{f}/glossario.json", encoding="utf-8"))
+          r = g["ultima_rodada"]
           body = f"""Glossário gerado automaticamente para **{g['nome']}**. **Não publicar sem revisar.**
 
           - Feed do DOL: {g['feed']} ({g['ordens_analisadas']} ordens analisadas)
-          - {len(g['termos'])} termos, {len(g['descartados'])} descartados pela IA, {len(g['perguntas'])} perguntas de entrevista
-          - Modelo: `{g['modelo']}` ({g['tokens']['entrada']} tokens de entrada, {g['tokens']['saida']} de saída)
+          - Nesta rodada: **{r['novos']} termos novos** (marcados com 🆕 e `"revisado": false`) e {r['descartados']} descartados pela IA
+          - Total no glossário: {len(g['termos'])} termos, {len(g['perguntas'])} perguntas de entrevista
+          - Modelo: `{g['modelo']}` ({r['tokens']['entrada']} tokens de entrada, {r['tokens']['saida']} de saída)
 
-          Leia `glossarios/{f}/glossario.md` (aba **Files changed** → ⋯ → **View file**).
+          Termos já revisados não são alterados; só os novos entram. Leia `glossarios/{f}/glossario.md` (aba **Files changed** → ⋯ → **View file**).
 
           ### Checklist de revisão
           - [ ] Traduções PT corretas e no português do campo
@@ -66,7 +68,7 @@ jobs:
           - [ ] Lista de descartados conferida (nada importante ficou de fora)
           - [ ] Perguntas de entrevista realistas; nenhuma resposta sugere mentir
           - [ ] Nada promete vaga, visto ou salário
-          - [ ] Depois de corrigir, trocar `"revisado": false` para `true` no `glossario.json`
+          - [ ] Correções pedidas como comentário de review no PR (não editar os arquivos à mão)
           """
           open(os.environ["RUNNER_TEMP"] + "/pr_body.md", "w", encoding="utf-8").write(body)
           EOF
@@ -76,7 +78,9 @@ jobs:
         with:
           branch: glossario/${{ env.FUNCAO }}
           delete-branch: true
-          add-paths: glossarios/${{ env.FUNCAO }}/
+          add-paths: |
+            glossarios/${{ env.FUNCAO }}/glossario.json
+            glossarios/${{ env.FUNCAO }}/glossario.md
           commit-message: "Glossário ${{ env.FUNCAO }}: geração automática para revisão"
           title: "Glossário: ${{ env.FUNCAO }} (revisar antes de publicar)"
           body-path: ${{ runner.temp }}/pr_body.md
