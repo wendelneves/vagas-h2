@@ -13,14 +13,13 @@
 | **tools** | ferramentas | herramientas |
 | **trucks** | caminhões | camiones, trocas |
 | **hand tools** | ferramentas manuais | herramientas de mano |
-| **sprayers** | pulverizadores | aspersoras, fumigadoras |
+| **sprayers** | pulverizadores | aspersoras, fumigadoras; bomba de mochila (costal) |
 | **vehicles** | veículos | vehículos |
-| **combines** | colheitadeiras | combinadas, cosechadoras |
 | **farm equipment** | equipamento agrícola, máquinas da fazenda | equipo agrícola, equipo del rancho |
 | **irrigation equipment** | equipamento de irrigação | equipo de riego |
 | **farm machinery** | maquinário agrícola | maquinaria agrícola |
 | **farm implements** | implementos agrícolas | implementos agrícolas |
-| **combine** | colheitadeira | combinada, cosechadora |
+| **combine (combines)** | colheitadeira | cosechadora |
 | **augers** | roscas sem-fim, transportadores helicoidais | tornillos sinfín, augers |
 
 ## Geral
@@ -32,53 +31,47 @@
 | **operation** | operação, o negócio da fazenda | operación, el negocio |
 | **supplies** | suprimentos, materiais, peças | materiales, provisiones, refacciones |
 
-## Cultivos e materiais
-
-| Inglês | Português | Espanhol |
-|---|---|---|
-| **crops** | lavouras, culturas, plantações | cultivos, cosechas |
-| **grain** | grãos | grano |
-| **soil** | solo, terra | suelo, tierra |
-| **crop** | lavoura, cultura (singular) | cultivo, cosecha |
-| **corn** | milho | maíz |
-| **fields** | lavouras, campos, talhões | campos, parcelas |
-| **products** | produtos | productos |
-| **storage** | armazenamento, armazém | almacenamiento, bodega |
-| **field** | lavoura, campo, talhão | campo, parcela |
-| **seed** | semente; semear | semilla; sembrar |
-
 ## Tarefas
 
 | Inglês | Português | Espanhol |
 |---|---|---|
-| **operate** | operar, trabalhar com (a máquina) | operar, manejar |
-| **harvest** | colheita; colher | cosecha; cosechar |
+| **operate (operating)** | operar, trabalhar com (a máquina) | operar, manejar |
+| **harvest (harvesting)** | colheita; colher | cosecha; cosechar |
 | **maintain** | manter, dar manutenção | mantener, darle mantenimiento |
 | **plant** | plantar | sembrar, plantar |
 | **irrigation** | irrigação | riego |
 | **spray** | pulverizar; calda, produto pulverizado | fumigar, rociar |
-| **harvesting** | colhendo, colheita (a atividade) | cosechando, cosecha |
 | **cultivate** | cultivar; passar o cultivador (capinar com máquina) | cultivar, pasar la cultivadora |
-| **drive** | dirigir, conduzir | manejar |
+| **drive (driving)** | dirigir, conduzir; direção | manejar; manejo |
 | **planting** | plantio, plantando | siembra, sembrando |
 | **load** | carregar | cargar |
 | **fertilize** | adubar | fertilizar, abonar |
 | **haul** | transportar, levar (de caminhão ou reboque) | acarrear, transportar |
 | **attach** | engatar, acoplar | enganchar, acoplar |
-| **operating** | operando | operando, manejando |
 | **unload** | descarregar | descargar |
-| **driving** | dirigindo, direção | manejando, manejo |
 | **till** | arar, preparar o solo; (no-till: plantio direto) | labrar, barbechar; (no-till: siembra directa) |
 | **transport** | transportar | transportar |
+
+## Cultivos e materiais
+
+| Inglês | Português | Espanhol |
+|---|---|---|
+| **grain** | grãos | grano |
+| **soil** | solo, terra | suelo, tierra |
+| **crop (crops)** | lavoura, cultura, plantação | cultivo, cosecha |
+| **corn** | milho | maíz |
+| **products** | produtos | productos |
+| **storage** | armazenamento, armazém | almacenamiento, bodega |
+| **field (fields)** | lavoura, campo, talhão | campo, parcela |
+| **seed** | semente; semear | semilla; sembrar |
 
 ## Segurança e manutenção
 
 | Inglês | Português | Espanhol |
 |---|---|---|
 | **maintenance** | manutenção | mantenimiento |
-| **repair** | consertar, reparar | reparar, arreglar |
+| **repair (repairs)** | consertar, reparar; conserto, reparo | reparar, arreglar; reparación, arreglo |
 | **clean** | limpar; limpo | limpiar; limpio |
-| **repairs** | consertos, reparos | reparaciones, arreglos |
 | **chemicals** | produtos químicos, defensivos | químicos, agroquímicos |
 
 ## Frases de exemplo
@@ -93,19 +86,13 @@
 - 🇺🇸 The farm's housing should be kept clean.
 - 🇧🇷 O alojamento da fazenda deve ficar limpo.
 - 🇲🇽 El alojamiento del rancho se debe mantener limpio.
-- 📝 Em fazendas dos EUA os colegas mexicanos costumam dizer 'rancho'. Pronúncia: 'farm' (fárm). Revisor: confirmar se 'rancho' é a melhor opção.
+- 📝 Em fazendas dos EUA os colegas mexicanos costumam dizer 'rancho'. Pronúncia: 'farm' (fárm).
 
-**crops**
-- 🇺🇸 Crops: wheat, corn, alfalfa.
-- 🇧🇷 Culturas: trigo, milho, alfafa.
-- 🇲🇽 Cultivos: trigo, maíz, alfalfa.
-- 📝 Singular: 'crop'. 'Cosecha' também quer dizer a colheita em si; 'cultivos' é o que está plantado.
-
-**operate**
+**operate (operating)**
 - 🇺🇸 Operate irrigation equipment.
 - 🇧🇷 Operar o equipamento de irrigação.
 - 🇲🇽 Operar el equipo de riego.
-- 📝 Para máquina, no campo se diz 'operar' ou 'manejar'. Para carro e caminhão, 'manejar' é mais comum no México.
+- 📝 'Operating' = operando. Para máquina, no campo se diz 'operar' ou 'manejar'. Para carro e caminhão, 'manejar' é mais comum no México.
 
 **machinery**
 - 🇺🇸 Keep your hands away from the machinery.
@@ -117,13 +104,13 @@
 - 🇺🇸 We use John Deere tractors.
 - 🇧🇷 Usamos tratores John Deere.
 - 🇲🇽 Usamos tractores John Deere.
-- 📝 Singular: 'tractor' (trátor). Pronúncia bem diferente da nossa.
+- 📝 Singular: 'tractor'. Pronúncia: 'TRÉC-ter', bem diferente do nosso 'trator'.
 
-**harvest**
+**harvest (harvesting)**
 - 🇺🇸 Remove the poly pipe before harvest.
 - 🇧🇷 Tirar a mangueira de plástico antes da colheita.
 - 🇲🇽 Quitar la manguera de plástico antes de la cosecha.
-- 📝 Pronúncia: 'rárvest'. Na colheita manual, colegas mexicanos também dizem 'pizcar'. Revisor: conferir 'poly pipe' (tubo/manguera de polietileno) no exemplo.
+- 📝 'Harvesting' = colhendo / a colheita (a atividade). Pronúncia: 'RÁR-vest'. Na colheita manual, colegas mexicanos também dizem 'pizcar'. 'Poly pipe' = mangueira/tubo de polietileno.
 
 **implements**
 - 🇺🇸 Clean and repair the farm implements.
@@ -147,19 +134,19 @@
 - 🇺🇸 Plant trees and mow the orchard.
 - 🇧🇷 Plantar árvores e roçar o pomar.
 - 🇲🇽 Plantar árboles y cortar el pasto del huerto.
-- 📝 Também pode ser substantivo ('planta', ou 'fábrica'). Aqui é verbo. Para semente se usa 'sembrar'; para muda, 'plantar'. Revisor: conferir 'mow' = cortar o pasto/roçar.
+- 📝 Também pode ser substantivo ('planta', ou 'fábrica'). Aqui é verbo. Para semente se usa 'sembrar'; para muda, 'plantar'.
 
 **trucks**
 - 🇺🇸 We use semi trucks and wheel loaders.
-- 🇧🇷 Usamos caminhões carreta e pás-carregadeiras.
+- 🇧🇷 Usamos carretas e pás-carregadeiras.
 - 🇲🇽 Usamos tráileres y cargadoras de ruedas.
-- 📝 Nos EUA, mexicanos dizem 'troca' para caminhonete (pickup). 'Semi truck' = cavalo mecânico com carreta; em espanhol, 'tráiler'. Revisor: conferir.
+- 📝 Nos EUA, mexicanos dizem 'troca' para caminhonete e caminhão. 'Semi truck' = carreta; em espanhol, 'tráiler'.
 
 **grain**
 - 🇺🇸 Haul grain from the field to the grain bins.
 - 🇧🇷 Levar grãos da lavoura até os silos.
 - 🇲🇽 Acarrear grano del campo a los silos.
-- 📝 Pronúncia: 'grêin'. 'Grain bin' = silo ou tulha metálica. Revisor: conferir 'silo' como o termo de campo.
+- 📝 Pronúncia: 'grêin'. 'Grain bin' = silo ou tulha metálica.
 
 **irrigation**
 - 🇺🇸 Set up the irrigation pipes.
@@ -171,7 +158,7 @@
 - 🇺🇸 General shop maintenance.
 - 🇧🇷 Manutenção geral da oficina.
 - 🇲🇽 Mantenimiento general del taller.
-- 📝 Falso cognato: não é 'manutenção' de pensão. Pronúncia: 'mêintenans'.
+- 📝 Pronúncia: 'MÊIN-te-nans'.
 
 **agricultural**
 - 🇺🇸 Load agricultural products on the truck.
@@ -183,13 +170,7 @@
 - 🇺🇸 Spray the field in the morning.
 - 🇧🇷 Pulverizar a lavoura de manhã.
 - 🇲🇽 Fumigar el campo en la mañana.
-- 📝 Pronúncia: 'sprêi'. 'Spray rig' = máquina de pulverizar. Revisor: conferir 'fumigar' versus 'rociar'/'aplicar'.
-
-**harvesting**
-- 🇺🇸 Monitor the work during harvesting.
-- 🇧🇷 Acompanhar o trabalho durante a colheita.
-- 🇲🇽 Vigilar el trabajo durante la cosecha.
-- 📝 Forma com -ing de 'harvest'.
+- 📝 Pronúncia: 'sprêi'. 'Spray rig' = máquina de pulverizar.
 
 **hand tools**
 - 🇺🇸 Use hand tools in the fields.
@@ -207,49 +188,43 @@
 - 🇺🇸 Cultivate the blueberry fields with the tractor.
 - 🇧🇷 Passar o cultivador no mirtilo com o trator.
 - 🇲🇽 Pasar la cultivadora en el campo de arándanos con el tractor.
-- 📝 Na máquina, 'cultivate' é revolver a terra entre as fileiras para tirar mato; não é só 'cultivar'. Revisor: conferir a tradução em espanhol de campo.
+- 📝 Na máquina, 'cultivate' é revolver a terra entre as fileiras para tirar mato; não é só 'cultivar'.
 
-**drive**
+**drive (driving)**
 - 🇺🇸 Drive the tractor to the field.
 - 🇧🇷 Dirigir o trator até a lavoura.
 - 🇲🇽 Manejar el tractor al campo.
-- 📝 Pronúncia: 'dráiv'. No México se diz 'manejar', não 'conducir'.
+- 📝 Pronúncia: 'DRÁIV'. No México se diz 'manejar', não 'conducir'. 'Commercial truck driving' = dirigir caminhão que exige carteira comercial americana (CDL); cada vaga diz se exige ou não.
 
-**repair**
+**repair (repairs)**
 - 🇺🇸 Repair the fence.
 - 🇧🇷 Consertar a cerca.
 - 🇲🇽 Arreglar la cerca.
-- 📝 No campo, 'arreglar' é muito usado. Pronúncia: 'ripér'.
+- 📝 Também é substantivo: 'repairs' = consertos. No campo, 'arreglar' é muito usado. Pronúncia: 'ri-PÉR'.
 
-**crop**
-- 🇺🇸 Tell the manager how the crop is doing.
-- 🇧🇷 Avisar o gerente como a lavoura está indo.
-- 🇲🇽 Avisar al gerente cómo va el cultivo.
-- 📝 Singular de 'crops'.
+**crop (crops)**
+- 🇺🇸 Crops: wheat, corn, alfalfa.
+- 🇧🇷 Culturas: trigo, milho, alfafa.
+- 🇲🇽 Cultivos: trigo, maíz, alfalfa.
+- 📝 Plural: 'crops'. 'Cosecha' também quer dizer a colheita em si; 'cultivo' é o que está plantado.
 
 **corn**
 - 🇺🇸 We plant corn and beans.
 - 🇧🇷 Plantamos milho e feijão.
 - 🇲🇽 Sembramos maíz y frijol.
-- 📝 Falso cognato: 'corn' nos EUA é milho, não 'corno'. Pronúncia: 'córn'.
+- 📝 Nos EUA, 'corn' é milho. Pronúncia: 'CÓRN'.
 
 **operation**
 - 🇺🇸 We are a large farm operation.
 - 🇧🇷 Somos uma fazenda grande.
 - 🇲🇽 Somos un rancho grande.
-- 📝 Aqui quer dizer 'a empresa/fazenda', não 'cirurgia'. Também pode ser 'funcionamento da máquina'. Revisor: avaliar se vale manter.
+- 📝 Aqui quer dizer 'a empresa/fazenda', não 'cirurgia'. Também pode ser 'funcionamento da máquina'.
 
 **planting**
 - 🇺🇸 Ride on the planting machine.
 - 🇧🇷 Ir na máquina de plantio.
 - 🇲🇽 Ir en la sembradora.
 - 📝 'Planting machine' = plantadeira; em espanhol, 'sembradora'.
-
-**fields**
-- 🇺🇸 Mow and clean the fields.
-- 🇧🇷 Roçar e limpar as lavouras.
-- 🇲🇽 Cortar el zacate y limpiar los campos.
-- 📝 Singular: 'field'. 'Campo' em espanhol serve bem. Revisor: conferir 'zacate' (mexicano para pasto).
 
 **load**
 - 🇺🇸 Load the boxes on the truck.
@@ -261,13 +236,13 @@
 - 🇺🇸 Load the products for shipment.
 - 🇧🇷 Carregar os produtos para o envio.
 - 🇲🇽 Cargar los productos para el envío.
-- 📝 Em 'agricultural products' são frutas, grãos, verduras. Não confundir com produtos químicos ('chemicals'). Revisor: avaliar se é genérico demais.
+- 📝 Em 'agricultural products' são frutas, grãos, verduras. Não confundir com produtos químicos ('chemicals').
 
 **sprayers**
 - 🇺🇸 Apply fertilizer with hand sprayers.
 - 🇧🇷 Aplicar adubo com pulverizadores manuais.
 - 🇲🇽 Aplicar fertilizante con aspersoras de mano.
-- 📝 Podem ser costais (hand sprayers) ou grandes, puxados por trator. Revisor: conferir o termo mexicano de campo ('aspersora', 'bomba', 'mochila').
+- 📝 Podem ser costais ('hand sprayers' / 'backpack sprayers', em espanhol 'bomba de mochila') ou grandes, puxados pelo trator.
 
 **fertilize**
 - 🇺🇸 Fertilize the plants.
@@ -279,7 +254,7 @@
 - 🇺🇸 Wash the farm equipment and vehicles.
 - 🇧🇷 Lavar os equipamentos e veículos da fazenda.
 - 🇲🇽 Lavar el equipo y los vehículos del rancho.
-- 📝 Singular: 'vehicle' (vírrikou).
+- 📝 Singular: 'vehicle'. Pronúncia: 'VÍ-i-kou'.
 
 **clean**
 - 🇺🇸 Clean the machine after work.
@@ -287,17 +262,11 @@
 - 🇲🇽 Limpiar la máquina después del trabajo.
 - 📝 Pronúncia: 'clin'.
 
-**combines**
-- 🇺🇸 Drive tractors and combines to harvest the crops.
-- 🇧🇷 Dirigir tratores e colheitadeiras para colher as lavouras.
-- 🇲🇽 Manejar tractores y combinadas para cosechar.
-- 📝 Singular: 'combine' (cômbain). Em espanhol de fazenda dos EUA se ouve 'combinada' ou 'combine'. Revisor: conferir.
-
 **haul**
 - 🇺🇸 Haul crops from the field to storage.
 - 🇧🇷 Levar a colheita da lavoura até o armazém.
 - 🇲🇽 Acarrear la cosecha del campo al almacén.
-- 📝 Pronúncia: 'hól'. Revisor: conferir se 'acarrear' é natural no México; 'llevar' é alternativa.
+- 📝 Pronúncia: 'hól'.
 
 **storage**
 - 🇺🇸 Store the crops in the storage building.
@@ -305,17 +274,17 @@
 - 🇲🇽 Guardar la cosecha en la bodega.
 - 📝 'Bodega' no México é depósito; não é adega de vinho.
 
-**field**
+**field (fields)**
 - 🇺🇸 Check the field conditions.
 - 🇧🇷 Ver as condições da lavoura.
 - 🇲🇽 Revisar las condiciones del campo.
-- 📝 Singular de 'fields'. Pronúncia: 'fiuld'.
+- 📝 Plural: 'fields'. Pronúncia: 'FIUld'. 'Zacate' é o capim/pasto no espanhol mexicano.
 
 **attach**
 - 🇺🇸 Attach the implement to the tractor.
 - 🇧🇷 Engatar o implemento no trator.
 - 🇲🇽 Enganchar el implemento al tractor.
-- 📝 Oposto: 'detach' (desengatar). Revisor: conferir a escolha entre 'enganchar' e 'acoplar'.
+- 📝 Oposto: 'detach' (desengatar).
 
 **farm equipment**
 - 🇺🇸 Keep up the farm equipment.
@@ -335,18 +304,6 @@
 - 🇲🇽 Instalar el equipo de riego.
 - 📝 Inclui canos, bombas, pivôs, aspersores.
 
-**operating**
-- 🇺🇸 Operating the tractor.
-- 🇧🇷 Operando o trator.
-- 🇲🇽 Operando el tractor.
-- 📝 Forma com -ing de 'operate'. O exemplo real vem de oficina (torno), que não é trabalho de campo; revisor: avaliar se junta com 'operate'.
-
-**repairs**
-- 🇺🇸 Do daily repairs on the equipment.
-- 🇧🇷 Fazer os consertos diários no equipamento.
-- 🇲🇽 Hacer las reparaciones diarias del equipo.
-- 📝 Substantivo plural de 'repair'.
-
 **farm machinery**
 - 🇺🇸 Adjust and service farm machinery.
 - 🇧🇷 Regular e fazer a revisão do maquinário agrícola.
@@ -364,35 +321,29 @@
 - 🇧🇷 Limpar e consertar os implementos agrícolas.
 - 🇲🇽 Limpiar y reparar los implementos agrícolas.
 
-**combine**
+**combine (combines)**
 - 🇺🇸 Drive the combine.
 - 🇧🇷 Dirigir a colheitadeira.
-- 🇲🇽 Manejar la combinada.
-- 📝 Pronúncia: 'cômbain' (substantivo). Como verbo 'combine' é 'combinar' (cambáin), por isso cuidado. 'Self-propelled combine' = colheitadeira automotriz.
-
-**driving**
-- 🇺🇸 No commercial truck driving is required.
-- 🇧🇷 Não precisa dirigir caminhão comercial.
-- 🇲🇽 No se requiere manejar camión comercial.
-- 📝 'Commercial truck driving' = dirigir caminhão que exige carteira comercial (CDL). Não afirmar aqui que a vaga exige ou não: depende de cada oferta.
+- 🇲🇽 Manejar la cosechadora.
+- 📝 Plural: 'combines'. Pronúncia do substantivo: 'CÔM-bain'. Como verbo, 'combine' é 'combinar' (com-BÁIN). 'Self-propelled combine' = colheitadeira automotriz.
 
 **supplies**
 - 🇺🇸 Pick up parts and supplies in the pickup.
 - 🇧🇷 Buscar peças e materiais na caminhonete.
 - 🇲🇽 Recoger refacciones y materiales en la troca.
-- 📝 No México, 'refacciones' = peças de máquina. Revisor: conferir.
+- 📝 No México, 'refacciones' = peças de máquina.
 
 **augers**
 - 🇺🇸 Operate augers to move grain.
 - 🇧🇷 Operar roscas sem-fim para mover os grãos.
 - 🇲🇽 Operar los tornillos sinfín para mover el grano.
-- 📝 Singular: 'auger' (pronúncia 'óguer'). Perigoso: tem peças giratórias. Revisor: conferir se no campo falam 'auger' mesmo em espanhol.
+- 📝 Singular: 'auger' (pronúncia 'óguer'). Perigoso: tem peças giratórias.
 
 **till**
 - 🇺🇸 We are a no till farm.
 - 🇧🇷 Nossa fazenda usa plantio direto, sem arar.
 - 🇲🇽 Nuestro rancho usa siembra directa, sin barbechar.
-- 📝 'No till' = não revolver a terra. 'Till' também é 'até' em inglês informal. Revisor: conferir 'barbechar' versus 'labrar'.
+- 📝 'No till' = não revolver a terra. 'Till' também é 'até' em inglês informal.
 
 **transport**
 - 🇺🇸 Transport the harvested grain.
@@ -403,16 +354,16 @@
 **chemicals**
 - 🇺🇸 Lift jugs of chemicals.
 - 🇧🇷 Levantar galões de produtos químicos.
-- 🇲🇽 Levantar garrafones de químicos.
-- 📝 Mexicanos dizem 'químicos'. Exigem proteção; ler a etiqueta. Revisor: conferir 'garrafones'.
+- 🇲🇽 Levantar galones de químicos.
+- 📝 Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).
 
 ## Perguntas prováveis na entrevista
 
 ### 1. Tell me about yourself. What work do you do now?
 - 🇧🇷 Fale um pouco de você. Com o que você trabalha hoje?
 - 🇲🇽 Cuénteme de usted. ¿En qué trabaja ahora?
-- Resposta-modelo: *My name is [name]. I am from [city], Brazil. I work on a farm. I drive tractors and I work with [crop].*
-- Em português: Meu nome é [nome]. Sou de [cidade], Brasil. Trabalho em fazenda. Dirijo trator e trabalho com [cultura].
+- Resposta-modelo: *My name is [name]. I am from [city], Brazil. [I work on a farm. I drive tractors and I work with crop name.]*
+- Em português: Meu nome é [nome]. Sou de [cidade], Brasil. [Trabalho em fazenda. Dirijo trator e trabalho com nome da cultura.]
 - 💡 O recrutador quer saber rápido quem você é e se tem prática de roça. Fale só o que é verdade. Se trabalha em outra área, diga isso e conte o que já fez com máquinas.
 
 ### 2. Do you have experience with tractors? How many years?
@@ -460,8 +411,8 @@
 ### 8. Do you have a driver's license? What type?
 - 🇧🇷 Você tem carteira de motorista? De que categoria?
 - 🇲🇽 ¿Tiene licencia de manejar? ¿De qué tipo?
-- Resposta-modelo: *Yes, I have a Brazilian license, category [C, D, or E]. I can drive a truck. I do not have a U.S. license.*
-- Em português: Sim, tenho CNH do Brasil, categoria [C, D ou E]. Sei dirigir caminhão. Não tenho carteira dos EUA.
+- Resposta-modelo: *Yes, I have a Brazilian license, category [C, D, or E]. [I can drive a truck.] I do not have a U.S. license.*
+- Em português: Sim, tenho CNH do Brasil, categoria [C, D ou E]. [Sei dirigir caminhão.] Não tenho carteira dos EUA.
 - 💡 Diga a categoria real da sua CNH. Não diga que tem carteira americana se não tem. Eles sabem que o brasileiro chega sem ela.
 
 ### 9. Have you sprayed crops or used fertilizer? Do you follow safety rules?
@@ -481,9 +432,9 @@
 ### 11. In harvest, the days are long. Can you work 10 or 12 hours, and on weekends?
 - 🇧🇷 Na colheita os dias são longos. Você consegue trabalhar 10 ou 12 horas, e nos fins de semana?
 - 🇲🇽 En la cosecha los días son largos. ¿Puede trabajar 10 o 12 horas y los fines de semana?
-- Resposta-modelo: *Yes, I am used to long days in harvest. I am ready to work hard. I need rest and water, too.*
-- Em português: Sim, estou acostumado com dia longo na colheita. Estou pronto para trabalhar duro. Também preciso de descanso e água.
-- 💡 Querem saber se você aguenta a safra. Seja sincero. Pode perguntar depois sobre horários e pagamento de hora extra, sem inventar valores.
+- Resposta-modelo: *Yes, I am used to long days in harvest. I am ready to work hard.*
+- Em português: Sim, estou acostumado com dia longo na colheita. Estou pronto para trabalhar duro.
+- 💡 Querem saber se você aguenta a safra. Seja sincero. Depois, pergunte quantas horas por semana o contrato garante e como fica na safra. Hora extra não é garantida: a lei federal não exige para trabalho agrícola, só alguns estados. Confira tudo no contrato por escrito.
 
 ### 12. Can you work with a team? Some coworkers speak Spanish.
 - 🇧🇷 Você trabalha bem em equipe? Alguns colegas falam espanhol.
