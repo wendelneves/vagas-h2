@@ -100,7 +100,9 @@ def chamar(tool, prompt, max_tokens):
         "max_tokens": max_tokens,
         "system": SISTEMA,
         "tools": [tool],
-        "tool_choice": {"type": "tool", "name": tool["name"]},
+        # Este modelo não aceita tool_choice "tool"/"any"; com "auto" o prompt pede a ferramenta
+        # e o código confere se ela foi usada.
+        "tool_choice": {"type": "auto"},
         "messages": [{"role": "user", "content": prompt}],
     }).encode()
     headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
@@ -121,7 +123,11 @@ def chamar(tool, prompt, max_tokens):
         sys.exit("resposta cortada (max_tokens); aumente o limite ou reduza --top")
     uso = resp.get("usage", {})
     print(f"{tool['name']}: {uso.get('input_tokens')} tokens de entrada, {uso.get('output_tokens')} de saída", file=sys.stderr)
-    return next(b["input"] for b in resp["content"] if b["type"] == "tool_use"), uso
+    for b in resp["content"]:
+        if b["type"] == "tool_use" and b["name"] == tool["name"]:
+            return b["input"], uso
+    texto = " ".join(b.get("text", "") for b in resp["content"] if b["type"] == "text")[:500]
+    sys.exit(f"o modelo não usou a ferramenta {tool['name']}; resposta: {texto}")
 
 
 def prompt_glossario(base):
@@ -131,7 +137,7 @@ def prompt_glossario(base):
         f"Termos extraídos automaticamente do campo de tarefas de {base['ordens_analisadas']} ordens de trabalho "
         f"do Departamento do Trabalho dos EUA, do mais para o menos frequente:\n\n" + "\n".join(linhas) +
         "\n\nMonte o glossário com esses termos, na mesma ordem. Mantenha o termo em inglês como está; "
-        "pode juntar singular/plural num item só. Use a ferramenta salvar_glossario."
+        "pode juntar singular/plural num item só. Responda apenas chamando a ferramenta salvar_glossario, sem texto antes."
     )
 
 
@@ -142,7 +148,8 @@ def prompt_entrevista(base, termos):
         "Liste de 12 a 15 perguntas que um recrutador ou fazendeiro americano costuma fazer numa entrevista curta "
         "por telefone ou WhatsApp para essa função (experiência com tratores e implementos, GPS/piloto automático, "
         "manutenção básica, carteira de motorista, disponibilidade de datas, trabalho em equipe, horas longas na safra). "
-        "Respostas-modelo curtas, em inglês simples que um iniciante consiga falar. Use a ferramenta salvar_entrevista."
+        "Respostas-modelo curtas, em inglês simples que um iniciante consiga falar. "
+        "Responda apenas chamando a ferramenta salvar_entrevista, sem texto antes."
     )
 
 
