@@ -8,6 +8,10 @@ tradução PT/ES, frases de exemplo e perguntas prováveis de entrevista, e grav
 
 Nada aqui é publicado direto: o workflow abre um PR e o Wendel revisa.
 
+Modo incremental: se glossario.json já existe, os termos revisados são preservados como estão.
+Só termos novos (que ainda não estão no glossário nem nos descartados) vão para a IA e entram
+marcados com "revisado": false. Se não houver termo novo, nada é alterado e nenhum PR é aberto.
+
 Uso:
   ANTHROPIC_API_KEY=... python etl/glossario_ia.py --funcao operador-maquina-agricola
   python etl/glossario_ia.py --funcao operador-maquina-agricola --dry-run   # mostra o prompt, não chama a API
@@ -30,7 +34,15 @@ Regras:
 - Não invente fatos sobre salário, visto, leis ou empregadores. Não prometa vaga nem visto.
 - Se um termo da lista for genérico demais, ambíguo ou ruído de formulário, coloque em "descartados"
   com o motivo, em vez de forçar uma tradução.
-- Se não tiver certeza de uma tradução, diga isso no campo "nota" para o revisor humano conferir."""
+- Se não tiver certeza de uma tradução, diga isso no campo "nota" para o revisor humano conferir.
+- Singular e plural (ou forma com -ing) do mesmo termo viram UM item: "en" fica na forma base e
+  "variantes" lista todas as formas da lista (ex.: en "combine", variantes ["combine", "combines"];
+  en "operate", variantes ["operate", "operating"]).
+- Pronúncia: só dê dica se tiver certeza, aproximando o inglês americano com letras do português e a
+  sílaba forte em maiúsculas (ex.: tractor = "TRÉC-ter"). Na dúvida, não dê.
+- Notas sérias e úteis: nada de piada, duplo sentido ou "falso cognato" forçado.
+- Prefira o termo mais comum no campo mexicano e evite regionalismos que confundem
+  (ex.: combine = "cosechadora", não "combinada")."""
 
 TOOL_GLOSSARIO = {
     "name": "salvar_glossario",
@@ -43,7 +55,8 @@ TOOL_GLOSSARIO = {
                 "items": {
                     "type": "object",
                     "properties": {
-                        "en": {"type": "string", "description": "termo em inglês, como na lista"},
+                        "en": {"type": "string", "description": "termo em inglês na forma base"},
+                        "variantes": {"type": "array", "items": {"type": "string"}, "description": "todas as formas da lista que este item cobre"},
                         "pt": {"type": "string"},
                         "es": {"type": "string"},
                         "categoria": {"type": "string", "enum": ["máquinas e implementos", "tarefas", "cultivos e materiais", "segurança e manutenção", "geral"]},
@@ -52,7 +65,7 @@ TOOL_GLOSSARIO = {
                         "exemplo_es": {"type": "string"},
                         "nota": {"type": "string", "description": "falso cognato, dica de pronúncia ou dúvida para o revisor; vazio se não houver"},
                     },
-                    "required": ["en", "pt", "es", "categoria", "exemplo_en", "exemplo_pt", "exemplo_es", "nota"],
+                    "required": ["en", "variantes", "pt", "es", "categoria", "exemplo_en", "exemplo_pt", "exemplo_es", "nota"],
                 },
             },
             "descartados": {
@@ -78,7 +91,7 @@ TOOL_ENTREVISTA = {
                         "pergunta_en": {"type": "string"},
                         "pergunta_pt": {"type": "string"},
                         "pergunta_es": {"type": "string"},
-                        "resposta_modelo_en": {"type": "string", "description": "resposta curta e honesta, com [colchetes] onde o candidato põe os próprios dados"},
+                        "resposta_modelo_en": {"type": "string", "description": "resposta curta e honesta; tudo que depende da experiência do candidato vai entre [colchetes]"},
                         "resposta_modelo_pt": {"type": "string"},
                         "dica": {"type": "string", "description": "o que o recrutador quer saber; nunca sugerir mentir sobre experiência"},
                     },
@@ -130,14 +143,31 @@ def chamar(tool, prompt, max_tokens):
     sys.exit(f"o modelo não usou a ferramenta {tool['name']}; resposta: {texto}")
 
 
-def prompt_glossario(base):
+def norm(x):
+    """Chave para casar formas: minúsculas e sem 's' final em cada palavra."""
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in x.lower().split())
+
+
+def conhecidos(g):
+    k = set()
+    for t in g["termos"]:
+        k |= {norm(v) for v in [t["en"], *t.get("variantes", [])]}
+    k |= {norm(d["en"]) for d in g["descartados"]}
+    return k
+
+
+def prompt_glossario(base, existentes=None):
     linhas = [f"- {t['termo']}  (em {t['empregadores']} empregadores)  exemplo real: {t['exemplo_real'] or '—'}" for t in base["termos"]]
+    extra = ""
+    if existentes:
+        extra = ("\n\nO glossário já tem estes termos revisados; não repita nenhum deles nem variantes deles: "
+                 + ", ".join(existentes) + ".")
     return (
         f"Função: {base['nome']} (vagas H-2A).\n"
         f"Termos extraídos automaticamente do campo de tarefas de {base['ordens_analisadas']} ordens de trabalho "
         f"do Departamento do Trabalho dos EUA, do mais para o menos frequente:\n\n" + "\n".join(linhas) +
-        "\n\nMonte o glossário com esses termos, na mesma ordem. Mantenha o termo em inglês como está; "
-        "pode juntar singular/plural num item só. Responda apenas chamando a ferramenta salvar_glossario, sem texto antes."
+        "\n\nMonte o glossário com esses termos, na mesma ordem, com o termo em inglês na forma base; "
+        "junte singular/plural num item só. Responda apenas chamando a ferramenta salvar_glossario, sem texto antes." + extra
     )
 
 
@@ -149,8 +179,16 @@ def prompt_entrevista(base, termos):
         "por telefone ou WhatsApp para essa função (experiência com tratores e implementos, GPS/piloto automático, "
         "manutenção básica, carteira de motorista, disponibilidade de datas, trabalho em equipe, horas longas na safra). "
         "Respostas-modelo curtas, em inglês simples que um iniciante consiga falar. "
+        "Toda afirmação sobre experiência ou habilidade do candidato vai entre [colchetes], para ele adaptar. "
+        "Nada de queixa na resposta. Não trate hora extra como garantida: a lei federal (FLSA) isenta o trabalho "
+        "agrícola de hora extra e só alguns estados exigem; oriente a perguntar as horas garantidas e conferir no contrato. "
         "Responda apenas chamando a ferramenta salvar_entrevista, sem texto antes."
     )
+
+
+def rotulo(t):
+    outras = [v for v in t.get("variantes", []) if v.lower() != t["en"].lower()]
+    return t["en"] + (f" ({', '.join(outras)})" if outras else "")
 
 
 def para_markdown(g):
@@ -161,17 +199,21 @@ def para_markdown(g):
         f"(feed de {g['feed']}, {g['ordens_analisadas']} ordens) com ajuda de IA ({g['modelo']}) e **revisado por uma pessoa** antes de publicar.",
         "",
     ]
+    novos = [t for t in g["termos"] if not t.get("revisado")]
+    if novos and len(novos) < len(g["termos"]):
+        m += [f"> 🆕 {len(novos)} termos novos nesta rodada, ainda não revisados.", ""]
     cats = []
+    misto = any(t.get("revisado") for t in g["termos"])
     for t in g["termos"]:
         if t["categoria"] not in cats:
             cats.append(t["categoria"])
     for c in cats:
         m += [f"## {c.capitalize()}", "", "| Inglês | Português | Espanhol |", "|---|---|---|"]
-        m += [f"| **{t['en']}** | {t['pt']} | {t['es']} |" for t in g["termos"] if t["categoria"] == c]
+        m += [f"| {'🆕 ' if misto and not t.get('revisado') else ''}**{rotulo(t)}** | {t['pt']} | {t['es']} |" for t in g["termos"] if t["categoria"] == c]
         m.append("")
     m += ["## Frases de exemplo", ""]
     for t in g["termos"]:
-        m += [f"**{t['en']}**", f"- 🇺🇸 {t['exemplo_en']}", f"- 🇧🇷 {t['exemplo_pt']}", f"- 🇲🇽 {t['exemplo_es']}"]
+        m += [f"**{rotulo(t)}**", f"- 🇺🇸 {t['exemplo_en']}", f"- 🇧🇷 {t['exemplo_pt']}", f"- 🇲🇽 {t['exemplo_es']}"]
         if t.get("nota"):
             m.append(f"- 📝 {t['nota']}")
         m.append("")
@@ -204,33 +246,66 @@ def main():
     base = json.loads((pasta / "termos.json").read_text(encoding="utf-8"))
     base["termos"] = base["termos"][: a.top]
 
+    arq = pasta / "glossario.json"
+    atual = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else None
+
+    if atual:
+        k = conhecidos(atual)
+        base["termos"] = [t for t in base["termos"] if norm(t["termo"]) not in k]
+        if not base["termos"]:
+            print("nenhum termo novo; glossário mantido como está")
+            return
+
+    existentes = [t["en"] for t in atual["termos"]] if atual else None
     if a.dry_run:
-        print(SISTEMA, "\n\n---\n\n", prompt_glossario(base))
+        print(SISTEMA, "\n\n---\n\n", prompt_glossario(base, existentes))
         return
 
-    gl, uso1 = chamar(TOOL_GLOSSARIO, prompt_glossario(base), 32000)
-    en, uso2 = chamar(TOOL_ENTREVISTA, prompt_entrevista(base, gl["termos"]), 8000)
-
-    out = {
-        "funcao": a.funcao,
-        "nome": base["nome"],
-        "rotulo": "material de estudo",
-        "feed": base["feed"],
-        "ordens_analisadas": base["ordens_analisadas"],
-        "modelo": MODELO,
-        "gerado_em": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "revisado": False,
-        "termos": gl["termos"],
-        "descartados": gl["descartados"],
-        "perguntas": en["perguntas"],
-        "tokens": {
-            "entrada": (uso1.get("input_tokens") or 0) + (uso2.get("input_tokens") or 0),
-            "saida": (uso1.get("output_tokens") or 0) + (uso2.get("output_tokens") or 0),
-        },
-    }
-    (pasta / "glossario.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    agora = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    if atual:
+        gl, uso = chamar(TOOL_GLOSSARIO, prompt_glossario(base, existentes), 16000)
+        k = conhecidos(atual)
+        novos = [{**t, "revisado": False} for t in gl["termos"]
+                 if not any(norm(v) in k for v in [t["en"], *t.get("variantes", [])])]
+        desc = [{**d, "revisado": False} for d in gl["descartados"] if norm(d["en"]) not in k]
+        if not novos and not desc:
+            print("a IA não trouxe nada novo; glossário mantido como está")
+            return
+        out = {
+            **atual,
+            "feed": base["feed"],
+            "ordens_analisadas": base["ordens_analisadas"],
+            "modelo": MODELO,
+            "gerado_em": agora,
+            "revisado": False,
+            "termos": atual["termos"] + novos,
+            "descartados": atual["descartados"] + desc,
+            "ultima_rodada": {"novos": len(novos), "descartados": len(desc),
+                              "tokens": {"entrada": uso.get("input_tokens") or 0, "saida": uso.get("output_tokens") or 0}},
+        }
+    else:
+        gl, uso1 = chamar(TOOL_GLOSSARIO, prompt_glossario(base), 32000)
+        en, uso2 = chamar(TOOL_ENTREVISTA, prompt_entrevista(base, gl["termos"]), 8000)
+        out = {
+            "funcao": a.funcao,
+            "nome": base["nome"],
+            "rotulo": "material de estudo",
+            "feed": base["feed"],
+            "ordens_analisadas": base["ordens_analisadas"],
+            "modelo": MODELO,
+            "gerado_em": agora,
+            "revisado": False,
+            "termos": [{**t, "revisado": False} for t in gl["termos"]],
+            "descartados": gl["descartados"],
+            "perguntas": en["perguntas"],
+            "ultima_rodada": {"novos": len(gl["termos"]), "descartados": len(gl["descartados"]),
+                              "tokens": {"entrada": (uso1.get("input_tokens") or 0) + (uso2.get("input_tokens") or 0),
+                                         "saida": (uso1.get("output_tokens") or 0) + (uso2.get("output_tokens") or 0)}},
+        }
+    arq.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (pasta / "glossario.md").write_text(para_markdown(out), encoding="utf-8")
-    print(f"{len(out['termos'])} termos, {len(out['descartados'])} descartados, {len(out['perguntas'])} perguntas → {pasta}")
+    r = out["ultima_rodada"]
+    print(f"{r['novos']} termos novos, {r['descartados']} descartados; total {len(out['termos'])} termos → {pasta}")
 
 
 if __name__ == "__main__":
