@@ -1,0 +1,82 @@
+name: Gerar glossários (PR para revisão)
+
+# Separado do workflow diário de vagas. Nunca publica direto:
+# gera os arquivos em glossarios/<funcao>/ e abre um pull request para revisão humana.
+
+on:
+  schedule:
+    - cron: "41 10 * * 1"   # segunda-feira, 07:41 em Brasília (depois do feed do DOL)
+  workflow_dispatch:
+    inputs:
+      funcao:
+        description: "Função"
+        type: choice
+        options:
+          - operador-maquina-agricola
+        default: operador-maquina-agricola
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: glossarios
+  cancel-in-progress: false
+
+jobs:
+  glossario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FUNCAO: ${{ inputs.funcao || 'operador-maquina-agricola' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Camada determinística (frequência de termos nas vagas)
+        run: python etl/glossario_extrair.py --funcao "$FUNCAO"
+
+      - name: Camada de IA (tradução, exemplos, entrevista)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python etl/glossario_ia.py --funcao "$FUNCAO"
+
+      - name: Montar a descrição do PR
+        run: |
+          python - <<'EOF'
+          import json, os
+          f = os.environ["FUNCAO"]
+          g = json.load(open(f"glossarios/{f}/glossario.json", encoding="utf-8"))
+          body = f"""Glossário gerado automaticamente para **{g['nome']}**. **Não publicar sem revisar.**
+
+          - Feed do DOL: {g['feed']} ({g['ordens_analisadas']} ordens analisadas)
+          - {len(g['termos'])} termos, {len(g['descartados'])} descartados pela IA, {len(g['perguntas'])} perguntas de entrevista
+          - Modelo: `{g['modelo']}` ({g['tokens']['entrada']} tokens de entrada, {g['tokens']['saida']} de saída)
+
+          Leia `glossarios/{f}/glossario.md` (aba **Files changed** → ⋯ → **View file**).
+
+          ### Checklist de revisão
+          - [ ] Traduções PT corretas e no português do campo
+          - [ ] Espanhol de fazenda (não o formal) e sem erro
+          - [ ] Frases de exemplo fazem sentido no dia a dia
+          - [ ] Notas com dúvida da IA conferidas
+          - [ ] Lista de descartados conferida (nada importante ficou de fora)
+          - [ ] Perguntas de entrevista realistas; nenhuma resposta sugere mentir
+          - [ ] Nada promete vaga, visto ou salário
+          - [ ] Depois de corrigir, trocar `"revisado": false` para `true` no `glossario.json`
+          """
+          open(os.environ["RUNNER_TEMP"] + "/pr_body.md", "w", encoding="utf-8").write(body)
+          EOF
+
+      - name: Abrir pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: glossario/${{ env.FUNCAO }}
+          delete-branch: true
+          add-paths: glossarios/${{ env.FUNCAO }}/
+          commit-message: "Glossário ${{ env.FUNCAO }}: geração automática para revisão"
+          title: "Glossário: ${{ env.FUNCAO }} (revisar antes de publicar)"
+          body-path: ${{ runner.temp }}/pr_body.md
