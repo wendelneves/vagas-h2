@@ -1,0 +1,47 @@
+name: Teste WordPress (rascunho)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    env:
+      WP_URL: ${{ vars.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - name: 1. Autenticacao (quem sou eu)
+        run: |
+          code=$(curl -s -o me.json -w '%{http_code}' -u "$WP_USER:$WP_APP_PASSWORD" \
+            "$WP_URL/wp-json/wp/v2/users/me?context=edit")
+          echo "HTTP $code"
+          jq '{id, username, roles}' me.json || cat me.json
+          test "$code" = 200
+
+      - name: 2. Criar um rascunho
+        run: |
+          agora=$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')
+          jq -n --arg t "Teste automacao vagas-h2 ($agora)" \
+                --arg c "<p>Rascunho de teste criado pelo GitHub Actions. Pode apagar.</p>" \
+                '{title:$t, content:$c, status:"draft"}' > body.json
+          code=$(curl -s -o post.json -w '%{http_code}' -u "$WP_USER:$WP_APP_PASSWORD" \
+            -H 'Content-Type: application/json' --data @body.json "$WP_URL/wp-json/wp/v2/posts")
+          echo "HTTP $code"
+          jq '{id, status, link}' post.json || cat post.json
+          test "$code" = 201
+
+      - name: 3. Confirmar que o bot NAO consegue publicar
+        run: |
+          echo '{"title":"Teste de publicacao (deve falhar)","content":"x","status":"publish"}' > pub.json
+          code=$(curl -s -o r.json -w '%{http_code}' -u "$WP_USER:$WP_APP_PASSWORD" \
+            -H 'Content-Type: application/json' --data @pub.json "$WP_URL/wp-json/wp/v2/posts")
+          echo "HTTP $code"
+          jq '{code, message}' r.json || cat r.json
+          if [ "$code" = "201" ]; then
+            echo "::error::O bot conseguiu publicar! Verifique o papel do usuario."
+            exit 1
+          fi
+          echo "OK: publicacao bloqueada pelo WordPress, como esperado."
