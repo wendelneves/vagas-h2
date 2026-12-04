@@ -1,0 +1,63 @@
+name: Panorama semanal (PR para revisão)
+
+# Gera o post "Panorama das vagas" a partir do jobs.json publicado no site
+# e abre um pull request. Nada vai para o WordPress antes do merge.
+
+on:
+  schedule:
+    - cron: "23 11 * * 1"   # segunda-feira, 08:23 em Brasília (depois do workflow diário de vagas)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: panorama
+  cancel-in-progress: false
+
+jobs:
+  panorama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar o post a partir dos dados do site
+        id: gerar
+        run: python etl/panorama.py
+
+      - name: Montar a descrição do PR
+        env:
+          DATA: ${{ steps.gerar.outputs.data }}
+          COMPARADO: ${{ steps.gerar.outputs.comparado }}
+        run: |
+          cat > "$RUNNER_TEMP/pr_body.md" <<FIM
+          Panorama das vagas gerado automaticamente com o feed do DOL de **$DATA**.
+          Comparado com: ${COMPARADO:-nada (primeira edição)}.
+
+          Leia \`posts/panorama/$DATA.md\` (aba **Files changed** → ⋯ → **View file**).
+          Ao fazer o merge, o workflow **Enviar posts ao WordPress** cria o **rascunho** no site. A publicação continua manual, no WP Admin.
+
+          ### Checklist de revisão
+          - [ ] Números batem com o buscador (h2.wendelneves.com.br)
+          - [ ] Nenhuma variação estranha (salto grande = conferir o feed antes de publicar)
+          - [ ] Nada promete vaga, visto ou salário
+          - [ ] Correções pedidas como comentário de review no PR (não editar os arquivos à mão)
+          FIM
+
+      - name: Abrir pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: panorama/${{ steps.gerar.outputs.data }}
+          delete-branch: true
+          add-paths: |
+            posts/panorama/${{ steps.gerar.outputs.data }}.md
+            posts/panorama/${{ steps.gerar.outputs.data }}.json
+          commit-message: "Panorama das vagas ${{ steps.gerar.outputs.data }}"
+          title: "Panorama das vagas ${{ steps.gerar.outputs.data }} (revisar antes do merge)"
+          body-path: ${{ runner.temp }}/pr_body.md
