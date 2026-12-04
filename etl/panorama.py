@@ -212,6 +212,10 @@ def montar_post(r, ant):
         L += ["", f"## Funções {rot} que mais pedem gente ({v})", "", "| Função | Nome no formulário | Trabalhadores |", "|---|---|---:|"]
         L += [f"| {FUNCOES.get(f, '—')} | {f} | {n(w)} |" for f, w in d["funcoes"]]
         L += [""]
+        sem = dict(d["funcoes"]).get("(sem classificação no formulário)", 0)
+        if sem and d["trabalhadores"] and sem / d["trabalhadores"] >= 0.1:
+            L += [f"{pct(sem, d['trabalhadores'])} dos trabalhadores {v} pedidos vêm de ordens sem o código de ocupação preenchido. "
+                  "Para achar essas vagas, use a busca por palavra no buscador (ex.: *tractor*, *harvest*, *greenhouse*).", ""]
 
     L += ["## Quando começam", "", "Trabalhadores pedidos por mês de início, nos próximos três meses:", "",
           "| Mês | H-2A | H-2B |", "|---|---:|---:|"]
@@ -226,7 +230,7 @@ def montar_post(r, ant):
     L += ["", "O requisito de experiência vale igual para americanos e estrangeiros. Candidatar-se sem a experiência pedida, ou exagerá-la no currículo, pode levar à recusa ou, se o empregador perceber depois, à demissão.", ""]
 
     L += ["## Como usar estes dados", "",
-          f"- **Buscar as vagas:** todas as ordens deste panorama estão em [{SITE.removeprefix('https://')}]({SITE}), com filtros por estado, função, data e experiência. É gratuito e não pede cadastro.",
+          f"- **Buscar as vagas:** todas as ordens deste panorama estão em [{SITE.removeprefix('https://')}]({SITE}), com busca por função ou palavra-chave e filtros por estado, experiência e salário. É gratuito e não pede cadastro.",
           "- **Fonte:** feeds públicos do [SeasonalJobs.dol.gov](https://seasonaljobs.dol.gov/feeds), do Departamento do Trabalho dos EUA, atualizados todo dia.",
           "- **Ninguém pode cobrar de você para conseguir a vaga.** Nos programas H-2A e H-2B, é proibido cobrar taxa de recrutamento do trabalhador. Desconfie de quem promete vaga ou visto em troca de pagamento.",
           "- Este site não vende vaga, visto nem candidatura, e não recebe de empregador ou recrutador.", ""]
