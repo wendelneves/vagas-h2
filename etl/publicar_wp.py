@@ -17,9 +17,16 @@ import markdown
 
 
 def blocos_tabela(html):
-    """Embrulha as tabelas no formato do bloco de tabela do WordPress, para o tema aplicar bordas e espaçamento."""
-    return (html.replace("<table>", '<figure class="wp-block-table is-style-stripes"><table>')
-                .replace("</table>", "</table></figure>"))
+    """Transforma cada tabela em bloco de tabela do WordPress (comentário wp:table + figure).
+
+    Sem o comentário de bloco, o tema não carrega o estilo de tabela e as colunas ficam grudadas.
+    O alinhamento vira classe, no formato que o editor de blocos espera.
+    """
+    abre = '<!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->\n<figure class="wp-block-table is-style-stripes"><table>'
+    html = html.replace("<table>", abre).replace("</table>", "</table></figure>\n<!-- /wp:table -->")
+    for lado in ("right", "center", "left"):
+        html = html.replace(f' style="text-align: {lado};"', f' class="has-text-align-{lado}" data-align="{lado}"')
+    return html
 
 
 def ler_post(caminho):
