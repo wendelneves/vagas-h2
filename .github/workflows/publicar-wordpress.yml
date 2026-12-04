@@ -1,0 +1,64 @@
+name: Enviar posts ao WordPress (rascunho)
+
+# Roda quando um post (posts/**/*.md) entra no main, ou seja, depois do merge do PR.
+# Cria ou atualiza o RASCUNHO no WordPress. Quem publica é o Wendel, no WP Admin.
+# O usuário do bot é Colaborador: o próprio WordPress impede que ele publique.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "posts/**/*.md"
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: "Post a enviar (ex.: posts/panorama/2026-12-07.md)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-wordpress
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WP_URL: ${{ vars.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar conversor de Markdown
+        run: pip install markdown==3.7
+
+      - name: Listar posts alterados
+        id: lista
+        env:
+          ANTES: ${{ github.event.before }}
+          ARQUIVO: ${{ inputs.arquivo }}
+        run: |
+          if [ -n "$ARQUIVO" ]; then
+            lista="$ARQUIVO"
+          else
+            if [ -z "$ANTES" ] || [ "$ANTES" = "0000000000000000000000000000000000000000" ]; then ANTES="HEAD~1"; fi
+            lista=$(git diff --name-only --diff-filter=AM "$ANTES" "$GITHUB_SHA" -- 'posts/**/*.md' | tr '\n' ' ')
+          fi
+          echo "Posts: ${lista:-nenhum}"
+          echo "lista=$lista" >> "$GITHUB_OUTPUT"
+
+      - name: Enviar como rascunho
+        if: steps.lista.outputs.lista != ''
+        env:
+          LISTA: ${{ steps.lista.outputs.lista }}
+        run: python etl/publicar_wp.py $LISTA
