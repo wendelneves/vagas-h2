@@ -1,0 +1,232 @@
+{
+ "feedDate": "2026-12-03",
+ "builtAt": "2026-12-04T01:39:26+00:00",
+ "vistos": {
+  "H-2A": {
+   "ordens": 3847,
+   "trabalhadores": 53514,
+   "salario_mediano": 15.63,
+   "salario_p10": 11.85,
+   "salario_p90": 19.99,
+   "com_salario_h2a_separado": 273,
+   "estados": [
+    [
+     "TX",
+     5924
+    ],
+    [
+     "FL",
+     4761
+    ],
+    [
+     "WA",
+     4478
+    ],
+    [
+     "NC",
+     3070
+    ],
+    [
+     "SC",
+     2982
+    ],
+    [
+     "GA",
+     2974
+    ],
+    [
+     "LA",
+     2794
+    ],
+    [
+     "AR",
+     2573
+    ],
+    [
+     "CA",
+     1893
+    ],
+    [
+     "NY",
+     1681
+    ]
+   ],
+   "funcoes": [
+    [
+     "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+     25082
+    ],
+    [
+     "(sem classificação no formulário)",
+     18079
+    ],
+    [
+     "Agricultural Equipment Operators",
+     6046
+    ],
+    [
+     "Farmworkers, Farm, Ranch, and Aquacultural Animals",
+     3470
+    ],
+    [
+     "Heavy and Tractor-Trailer Truck Drivers",
+     182
+    ],
+    [
+     "Light Truck Drivers",
+     131
+    ],
+    [
+     "Maintenance and Repair Workers, General",
+     127
+    ],
+    [
+     "Construction Laborers",
+     81
+    ],
+    [
+     "Farm Equipment Mechanics and Service Technicians",
+     62
+    ],
+    [
+     "Packers and Packagers, Hand",
+     60
+    ]
+   ],
+   "inicio_proximos_meses": [
+    [
+     "2026-12",
+     199
+    ],
+    [
+     "2027-01",
+     15572
+    ],
+    [
+     "2027-02",
+     37473
+    ]
+   ],
+   "experiencia": {
+    "2-3": 2622,
+    "1": 296,
+    "0": 765,
+    "4-6": 125,
+    "7+": 39
+   }
+  },
+  "H-2B": {
+   "ordens": 537,
+   "trabalhadores": 13309,
+   "salario_mediano": 19.09,
+   "salario_p10": 14.93,
+   "salario_p90": 21.57,
+   "com_salario_h2a_separado": 0,
+   "estados": [
+    [
+     "TX",
+     1975
+    ],
+    [
+     "NC",
+     1326
+    ],
+    [
+     "MO",
+     985
+    ],
+    [
+     "SC",
+     959
+    ],
+    [
+     "GA",
+     863
+    ],
+    [
+     "LA",
+     843
+    ],
+    [
+     "FL",
+     819
+    ],
+    [
+     "VA",
+     536
+    ],
+    [
+     "OH",
+     450
+    ],
+    [
+     "TN",
+     373
+    ]
+   ],
+   "funcoes": [
+    [
+     "Landscaping and Groundskeeping Workers",
+     9238
+    ],
+    [
+     "Amusement and Recreation Attendants",
+     1146
+    ],
+    [
+     "Maids and Housekeeping Cleaners",
+     447
+    ],
+    [
+     "Fast Food and Counter Workers",
+     315
+    ],
+    [
+     "Forest and Conservation Workers",
+     280
+    ],
+    [
+     "Packers and Packagers, Hand",
+     240
+    ],
+    [
+     "Construction Laborers",
+     174
+    ],
+    [
+     "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+     169
+    ],
+    [
+     "Cooks, All Other",
+     145
+    ],
+    [
+     "Meat, Poultry, and Fish Cutters and Trimmers",
+     125
+    ]
+   ],
+   "inicio_proximos_meses": [
+    [
+     "2026-12",
+     72
+    ],
+    [
+     "2027-01",
+     845
+    ],
+    [
+     "2027-02",
+     12390
+    ]
+   ],
+   "experiencia": {
+    "0": 401,
+    "2-3": 115,
+    "7+": 11,
+    "1": 5,
+    "4-6": 5
+   }
+  }
+ }
+}
