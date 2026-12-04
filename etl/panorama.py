@@ -209,8 +209,8 @@ def montar_post(r, ant):
     for v, d, rot in (("H-2A", A, "agrícolas"), ("H-2B", B, "não agrícolas")):
         L += [f"## Onde estão as vagas {v}", "", "| Estado | Trabalhadores pedidos |", "|---|---:|"]
         L += [f"| {ESTADOS.get(uf, uf)} ({uf}) | {n(w)} |" for uf, w in d["estados"]]
-        L += ["", f"## Funções {rot} que mais pedem gente ({v})", "", "| Função | Nome no formulário | Trabalhadores |", "|---|---|---:|"]
-        L += [f"| {FUNCOES.get(f, '—')} | {f} | {n(w)} |" for f, w in d["funcoes"]]
+        L += ["", f"## Funções {rot} que mais pedem gente ({v})", "", "| Função (nome no formulário do DOL) | Trabalhadores |", "|---|---:|"]
+        L += [f"| {FUNCOES[f] + ' <br>*' + f + '*' if f in FUNCOES else f} | {n(w)} |" for f, w in d["funcoes"]]
         L += [""]
         sem = dict(d["funcoes"]).get("(sem classificação no formulário)", 0)
         if sem and d["trabalhadores"] and sem / d["trabalhadores"] >= 0.1:

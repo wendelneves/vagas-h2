@@ -16,6 +16,12 @@ from pathlib import Path
 import markdown
 
 
+def blocos_tabela(html):
+    """Embrulha as tabelas no formato do bloco de tabela do WordPress, para o tema aplicar bordas e espaçamento."""
+    return (html.replace("<table>", '<figure class="wp-block-table is-style-stripes"><table>')
+                .replace("</table>", "</table></figure>"))
+
+
 def ler_post(caminho):
     texto = Path(caminho).read_text(encoding="utf-8")
     if not texto.startswith("---\n"):
@@ -35,7 +41,7 @@ def ler_post(caminho):
         "excerpt": meta.get("resumo", ""),
         "categories": ids(meta.get("categorias")),
         "tags": ids(meta.get("tags")),
-        "content": markdown.markdown(corpo, extensions=["tables", "sane_lists"]),
+        "content": blocos_tabela(markdown.markdown(corpo, extensions=["tables", "sane_lists"])),
         "status": "draft",
     }
 
