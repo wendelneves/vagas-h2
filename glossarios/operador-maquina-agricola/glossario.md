@@ -1,6 +1,8 @@
 # Glossário: Operador de máquina agrícola
 
-> **Material de estudo**, não é curso. Gerado a partir das vagas H-2A do Departamento do Trabalho dos EUA (feed de 2026-12-02, 929 ordens) com ajuda de IA (claude-sonnet-5-5) e **revisado por uma pessoa** antes de publicar.
+> **Material de estudo**, não é curso. Gerado a partir das vagas H-2A do Departamento do Trabalho dos EUA (feed de 2026-12-07, 1603 ordens) com ajuda de IA (claude-sonnet-5-5) e **revisado por uma pessoa** antes de publicar.
+
+> 🆕 1 termos novos nesta rodada, ainda não revisados.
 
 ## Máquinas e implementos
 
@@ -64,6 +66,7 @@
 | **storage** | armazenamento, armazém | almacenamiento, bodega |
 | **field (fields)** | lavoura, campo, talhão | campo, parcela |
 | **seed** | semente; semear | semilla; sembrar |
+| 🆕 **fertilizer** | adubo; fertilizante | fertilizante; abono |
 
 ## Segurança e manutenção
 
@@ -357,6 +360,12 @@
 - 🇲🇽 Levantar galones de químicos.
 - 📝 Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).
 
+**fertilizer**
+- 🇺🇸 Drive fertilizer truck and operate lifts.
+- 🇧🇷 Dirigir o caminhão de adubo e operar os elevadores.
+- 🇲🇽 Manejar el camión de fertilizante y operar los elevadores.
+- 📝 No campo no Brasil se diz muito "adubo". No espanhol mexicano de fazenda, "fertilizante" é o mais comum; "abono" também se ouve, mas pode significar esterco. Pronúncia: "FÉR-ti-lai-zer". Revisor: conferir se "lifts" aqui é empilhadeira/elevador ("montacargas") ou outro equipamento.
+
 ## Perguntas prováveis na entrevista
 
 ### 1. Tell me about yourself. What work do you do now?
@@ -472,5 +481,6 @@
 - **production**: Ambíguo ('crop production'): serve para fazenda, indústria e escritório. Não ensina nada específico de máquina.
 - **systems**: Genérico ('irrigation systems'); o termo útil já está em 'irrigation' e 'irrigation equipment'.
 - **maintain farm**: Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'.
+- **self-propelled**: É um adjetivo que descreve máquinas (autopropelida), não um termo de tarefa por si só. Aparece colado a outra palavra, como em "self-propelled combine" (colheitadeira autopropelida). Melhor ensinar junto com a máquina (combine, sprayer) do que como item isolado.
 
 </details>
