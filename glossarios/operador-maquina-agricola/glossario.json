@@ -2,11 +2,11 @@
   "funcao": "operador-maquina-agricola",
   "nome": "Operador de máquina agrícola",
   "rotulo": "material de estudo",
-  "feed": "2026-12-02",
-  "ordens_analisadas": 929,
+  "feed": "2026-12-07",
+  "ordens_analisadas": 1603,
   "modelo": "claude-sonnet-5-5",
-  "gerado_em": "2026-12-03T00:45:50+00:00",
-  "revisado": true,
+  "gerado_em": "2026-12-08T00:02:04+00:00",
+  "revisado": false,
   "termos": [
     {
       "en": "equipment",
@@ -672,6 +672,20 @@
       "exemplo_es": "Levantar galones de químicos.",
       "nota": "Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).",
       "revisado": true
+    },
+    {
+      "en": "fertilizer",
+      "variantes": [
+        "fertilizer"
+      ],
+      "pt": "adubo; fertilizante",
+      "es": "fertilizante; abono",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Drive fertilizer truck and operate lifts.",
+      "exemplo_pt": "Dirigir o caminhão de adubo e operar os elevadores.",
+      "exemplo_es": "Manejar el camión de fertilizante y operar los elevadores.",
+      "nota": "No campo no Brasil se diz muito \"adubo\". No espanhol mexicano de fazenda, \"fertilizante\" é o mais comum; \"abono\" também se ouve, mas pode significar esterco. Pronúncia: \"FÉR-ti-lai-zer\". Revisor: conferir se \"lifts\" aqui é empilhadeira/elevador (\"montacargas\") ou outro equipamento.",
+      "revisado": false
     }
   ],
   "descartados": [
@@ -704,6 +718,11 @@
       "en": "maintain farm",
       "motivo": "Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'.",
       "revisado": true
+    },
+    {
+      "en": "self-propelled",
+      "motivo": "É um adjetivo que descreve máquinas (autopropelida), não um termo de tarefa por si só. Aparece colado a outra palavra, como em \"self-propelled combine\" (colheitadeira autopropelida). Melhor ensinar junto com a máquina (combine, sprayer) do que como item isolado.",
+      "revisado": false
     }
   ],
   "perguntas": [
@@ -830,11 +849,11 @@
   ],
   "revisado_em": "2026-12-02",
   "ultima_rodada": {
-    "novos": 0,
-    "descartados": 0,
+    "novos": 1,
+    "descartados": 1,
     "tokens": {
-      "entrada": 5021,
-      "saida": 16105
+      "entrada": 1932,
+      "saida": 504
     }
   }
 }
