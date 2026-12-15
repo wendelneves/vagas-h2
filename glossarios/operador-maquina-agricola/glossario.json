@@ -2,11 +2,11 @@
   "funcao": "operador-maquina-agricola",
   "nome": "Operador de máquina agrícola",
   "rotulo": "material de estudo",
-  "feed": "2026-12-02",
-  "ordens_analisadas": 929,
+  "feed": "2026-12-15",
+  "ordens_analisadas": 1405,
   "modelo": "claude-sonnet-5-5",
-  "gerado_em": "2026-12-03T00:45:50+00:00",
-  "revisado": true,
+  "gerado_em": "2026-12-15T07:55:59+00:00",
+  "revisado": false,
   "termos": [
     {
       "en": "equipment",
@@ -672,6 +672,34 @@
       "exemplo_es": "Levantar galones de químicos.",
       "nota": "Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).",
       "revisado": true
+    },
+    {
+      "en": "fertilizer",
+      "variantes": [
+        "fertilizer"
+      ],
+      "pt": "adubo, fertilizante",
+      "es": "fertilizante, abono",
+      "categoria": "cultivos e materiales",
+      "exemplo_en": "Spread fertilizer in the field.",
+      "exemplo_pt": "Espalhar adubo na lavoura.",
+      "exemplo_es": "Esparcir fertilizante en el campo.",
+      "nota": "Pronúncia aproximada: FÉR-ti-lai-zer. No campo mexicano também se ouve \"abono\"; \"fertilizante\" é o mais seguro. Não confundir com o verbo \"fertilize\" (adubar), que já está no glossário.",
+      "revisado": false
+    },
+    {
+      "en": "wheat",
+      "variantes": [
+        "wheat"
+      ],
+      "pt": "trigo",
+      "es": "trigo",
+      "categoria": "cultivos e materiales",
+      "exemplo_en": "We harvest winter wheat.",
+      "exemplo_pt": "Nós colhemos trigo de inverno.",
+      "exemplo_es": "Cosechamos trigo de invierno.",
+      "nota": "Pronúncia aproximada: UÍIT (o \"wh\" soa como \"u\").",
+      "revisado": false
     }
   ],
   "descartados": [
@@ -704,6 +732,11 @@
       "en": "maintain farm",
       "motivo": "Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'.",
       "revisado": true
+    },
+    {
+      "en": "till soil",
+      "motivo": "Expressão formada por dois termos que já estão no glossário revisado (\"till\" e \"soil\"); não precisa de item próprio.",
+      "revisado": false
     }
   ],
   "perguntas": [
@@ -830,11 +863,11 @@
   ],
   "revisado_em": "2026-12-02",
   "ultima_rodada": {
-    "novos": 0,
-    "descartados": 0,
+    "novos": 2,
+    "descartados": 1,
     "tokens": {
-      "entrada": 5021,
-      "saida": 16105
+      "entrada": 1990,
+      "saida": 858
     }
   }
 }

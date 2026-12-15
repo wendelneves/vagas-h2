@@ -1,6 +1,8 @@
 # Glossário: Operador de máquina agrícola
 
-> **Material de estudo**, não é curso. Gerado a partir das vagas H-2A do Departamento do Trabalho dos EUA (feed de 2026-12-02, 929 ordens) com ajuda de IA (claude-sonnet-5-5) e **revisado por uma pessoa** antes de publicar.
+> **Material de estudo**, não é curso. Gerado a partir das vagas H-2A do Departamento do Trabalho dos EUA (feed de 2026-12-15, 1405 ordens) com ajuda de IA (claude-sonnet-5-5) e **revisado por uma pessoa** antes de publicar.
+
+> 🆕 2 termos novos nesta rodada, ainda não revisados.
 
 ## Máquinas e implementos
 
@@ -73,6 +75,13 @@
 | **repair (repairs)** | consertar, reparar; conserto, reparo | reparar, arreglar; reparación, arreglo |
 | **clean** | limpar; limpo | limpiar; limpio |
 | **chemicals** | produtos químicos, defensivos | químicos, agroquímicos |
+
+## Cultivos e materiales
+
+| Inglês | Português | Espanhol |
+|---|---|---|
+| 🆕 **fertilizer** | adubo, fertilizante | fertilizante, abono |
+| 🆕 **wheat** | trigo | trigo |
 
 ## Frases de exemplo
 
@@ -357,6 +366,18 @@
 - 🇲🇽 Levantar galones de químicos.
 - 📝 Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).
 
+**fertilizer**
+- 🇺🇸 Spread fertilizer in the field.
+- 🇧🇷 Espalhar adubo na lavoura.
+- 🇲🇽 Esparcir fertilizante en el campo.
+- 📝 Pronúncia aproximada: FÉR-ti-lai-zer. No campo mexicano também se ouve "abono"; "fertilizante" é o mais seguro. Não confundir com o verbo "fertilize" (adubar), que já está no glossário.
+
+**wheat**
+- 🇺🇸 We harvest winter wheat.
+- 🇧🇷 Nós colhemos trigo de inverno.
+- 🇲🇽 Cosechamos trigo de invierno.
+- 📝 Pronúncia aproximada: UÍIT (o "wh" soa como "u").
+
 ## Perguntas prováveis na entrevista
 
 ### 1. Tell me about yourself. What work do you do now?
@@ -472,5 +493,6 @@
 - **production**: Ambíguo ('crop production'): serve para fazenda, indústria e escritório. Não ensina nada específico de máquina.
 - **systems**: Genérico ('irrigation systems'); o termo útil já está em 'irrigation' e 'irrigation equipment'.
 - **maintain farm**: Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'.
+- **till soil**: Expressão formada por dois termos que já estão no glossário revisado ("till" e "soil"); não precisa de item próprio.
 
 </details>
