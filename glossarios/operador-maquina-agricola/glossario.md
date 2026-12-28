@@ -1,6 +1,8 @@
 # Glossário: Operador de máquina agrícola
 
-> **Material de estudo**, não é curso. Gerado a partir das vagas H-2A do Departamento do Trabalho dos EUA (feed de 2026-12-02, 929 ordens) com ajuda de IA (claude-sonnet-5-5) e **revisado por uma pessoa** antes de publicar.
+> **Material de estudo**, não é curso. Gerado a partir das vagas H-2A do Departamento do Trabalho dos EUA (feed de 2026-12-28, 1896 ordens) com ajuda de IA (claude-sonnet-5-5) e **revisado por uma pessoa** antes de publicar.
+
+> 🆕 4 termos novos nesta rodada, ainda não revisados.
 
 ## Máquinas e implementos
 
@@ -21,6 +23,8 @@
 | **farm implements** | implementos agrícolas | implementos agrícolas |
 | **combine (combines)** | colheitadeira | cosechadora |
 | **augers** | roscas sem-fim, transportadores helicoidais | tornillos sinfín, augers |
+| 🆕 **plow (plows)** | arado | arado |
+| 🆕 **conveyor (conveyors)** | esteira transportadora | banda transportadora |
 
 ## Geral
 
@@ -64,6 +68,8 @@
 | **storage** | armazenamento, armazém | almacenamiento, bodega |
 | **field (fields)** | lavoura, campo, talhão | campo, parcela |
 | **seed** | semente; semear | semilla; sembrar |
+| 🆕 **wheat** | trigo | trigo |
+| 🆕 **fertilizer** | fertilizante (adubo) | fertilizante (abono) |
 
 ## Segurança e manutenção
 
@@ -357,6 +363,30 @@
 - 🇲🇽 Levantar galones de químicos.
 - 📝 Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).
 
+**wheat**
+- 🇺🇸 Crops are wheat, beans, soybeans and corn.
+- 🇧🇷 Os cultivos são trigo, feijão, soja e milho.
+- 🇲🇽 Los cultivos son trigo, frijol, soya y maíz.
+- 📝 Pronúncia aproximada: "UÍT". Em espanhol, "soya" é a forma comum no México (também se vê "soja").
+
+**plow (plows)**
+- 🇺🇸 Will operate tractors, sprayers and plows.
+- 🇧🇷 Vai operar tratores, pulverizadores e arados.
+- 🇲🇽 Va a operar tractores, aspersoras y arados.
+- 📝 Pronúncia aproximada: "PLÁU". Também é verbo (to plow = arar / arar la tierra). Em espanhol de campo, "aspersora" para sprayer pode variar por região; conferir.
+
+**fertilizer**
+- 🇺🇸 Drives fertilizer truck and operates lift.
+- 🇧🇷 Dirige o caminhão de fertilizante e opera o elevador de carga.
+- 🇲🇽 Maneja el camión de fertilizante y opera el montacargas.
+- 📝 Pronúncia aproximada: "FÉR-ti-lái-zer". No campo, "abono" também é muito usado em espanhol; revisor pode confirmar qual priorizar. "Lift" no exemplo pode ser empilhadeira/montacargas; não é termo desta lista.
+
+**conveyor (conveyors)**
+- 🇺🇸 Guide the products on the conveyor.
+- 🇧🇷 Guie os produtos na esteira transportadora.
+- 🇲🇽 Guía los productos en la banda transportadora.
+- 📝 Pronúncia aproximada: "cân-VÊI-er" (sílaba forte no meio). O exemplo real parece vir de galpão de embalagem/beneficiamento. Em espanhol, no dia a dia costuma-se dizer só "la banda"; revisor pode conferir.
+
 ## Perguntas prováveis na entrevista
 
 ### 1. Tell me about yourself. What work do you do now?
@@ -472,5 +502,7 @@
 - **production**: Ambíguo ('crop production'): serve para fazenda, indústria e escritório. Não ensina nada específico de máquina.
 - **systems**: Genérico ('irrigation systems'); o termo útil já está em 'irrigation' e 'irrigation equipment'.
 - **maintain farm**: Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'.
+- **drive trucks**: Combinação de "drive" e "trucks", que já estão no glossário revisado; não precisa de item próprio.
+- **load and unload**: Junção de "load" e "unload", que já estão no glossário revisado; não precisa de item próprio.
 
 </details>
