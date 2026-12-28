@@ -2,11 +2,11 @@
   "funcao": "operador-maquina-agricola",
   "nome": "Operador de máquina agrícola",
   "rotulo": "material de estudo",
-  "feed": "2026-12-02",
-  "ordens_analisadas": 929,
+  "feed": "2026-12-28",
+  "ordens_analisadas": 1896,
   "modelo": "claude-sonnet-5-5",
-  "gerado_em": "2026-12-03T00:45:50+00:00",
-  "revisado": true,
+  "gerado_em": "2026-12-28T21:06:52+00:00",
+  "revisado": false,
   "termos": [
     {
       "en": "equipment",
@@ -672,6 +672,62 @@
       "exemplo_es": "Levantar galones de químicos.",
       "nota": "Mexicanos dizem 'químicos'. Exigem proteção; leia sempre a etiqueta (label).",
       "revisado": true
+    },
+    {
+      "en": "wheat",
+      "variantes": [
+        "wheat"
+      ],
+      "pt": "trigo",
+      "es": "trigo",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Crops are wheat, beans, soybeans and corn.",
+      "exemplo_pt": "Os cultivos são trigo, feijão, soja e milho.",
+      "exemplo_es": "Los cultivos son trigo, frijol, soya y maíz.",
+      "nota": "Pronúncia aproximada: \"UÍT\". Em espanhol, \"soya\" é a forma comum no México (também se vê \"soja\").",
+      "revisado": false
+    },
+    {
+      "en": "plow",
+      "variantes": [
+        "plows"
+      ],
+      "pt": "arado",
+      "es": "arado",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Will operate tractors, sprayers and plows.",
+      "exemplo_pt": "Vai operar tratores, pulverizadores e arados.",
+      "exemplo_es": "Va a operar tractores, aspersoras y arados.",
+      "nota": "Pronúncia aproximada: \"PLÁU\". Também é verbo (to plow = arar / arar la tierra). Em espanhol de campo, \"aspersora\" para sprayer pode variar por região; conferir.",
+      "revisado": false
+    },
+    {
+      "en": "fertilizer",
+      "variantes": [
+        "fertilizer"
+      ],
+      "pt": "fertilizante (adubo)",
+      "es": "fertilizante (abono)",
+      "categoria": "cultivos e materiais",
+      "exemplo_en": "Drives fertilizer truck and operates lift.",
+      "exemplo_pt": "Dirige o caminhão de fertilizante e opera o elevador de carga.",
+      "exemplo_es": "Maneja el camión de fertilizante y opera el montacargas.",
+      "nota": "Pronúncia aproximada: \"FÉR-ti-lái-zer\". No campo, \"abono\" também é muito usado em espanhol; revisor pode confirmar qual priorizar. \"Lift\" no exemplo pode ser empilhadeira/montacargas; não é termo desta lista.",
+      "revisado": false
+    },
+    {
+      "en": "conveyor",
+      "variantes": [
+        "conveyors"
+      ],
+      "pt": "esteira transportadora",
+      "es": "banda transportadora",
+      "categoria": "máquinas e implementos",
+      "exemplo_en": "Guide the products on the conveyor.",
+      "exemplo_pt": "Guie os produtos na esteira transportadora.",
+      "exemplo_es": "Guía los productos en la banda transportadora.",
+      "nota": "Pronúncia aproximada: \"cân-VÊI-er\" (sílaba forte no meio). O exemplo real parece vir de galpão de embalagem/beneficiamento. Em espanhol, no dia a dia costuma-se dizer só \"la banda\"; revisor pode conferir.",
+      "revisado": false
     }
   ],
   "descartados": [
@@ -704,6 +760,16 @@
       "en": "maintain farm",
       "motivo": "Fragmento de frase extraído automaticamente ('maintain farm buildings'), não é termo. Já coberto por 'maintain' e 'farm'.",
       "revisado": true
+    },
+    {
+      "en": "drive trucks",
+      "motivo": "Combinação de \"drive\" e \"trucks\", que já estão no glossário revisado; não precisa de item próprio.",
+      "revisado": false
+    },
+    {
+      "en": "load and unload",
+      "motivo": "Junção de \"load\" e \"unload\", que já estão no glossário revisado; não precisa de item próprio.",
+      "revisado": false
     }
   ],
   "perguntas": [
@@ -830,11 +896,11 @@
   ],
   "revisado_em": "2026-12-02",
   "ultima_rodada": {
-    "novos": 0,
-    "descartados": 0,
+    "novos": 4,
+    "descartados": 2,
     "tokens": {
-      "entrada": 5021,
-      "saida": 16105
+      "entrada": 2090,
+      "saida": 1983
     }
   }
 }
